@@ -39,7 +39,7 @@ export default function HomeTechstack() {
       href: 'https://www.typescriptlang.org',
     },
     {
-      src: '/icons/techstack/Wordpress.svg',
+      src: '/icons/techstack/WordPress.svg',
       alt: 'WordPress',
       title: 'WordPress',
       href: 'https://wordPress.org',
