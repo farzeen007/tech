@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Extralight'),
+    local('GeneralSans-Extralight'),
+    url('/fonts/subset-GeneralSans-Extralight.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Extralight.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Bold'),
+    local('GeneralSans-Bold'),
+    url('/fonts/subset-GeneralSans-Bold.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Semibold'),
+    local('GeneralSans-Semibold'),
+    url('/fonts/subset-GeneralSans-Semibold.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Light'),
+    local('GeneralSans-Light'),
+    url('/fonts/subset-GeneralSans-Light.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Medium'),
+    local('GeneralSans-Medium'),
+    url('/fonts/subset-GeneralSans-Medium.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unilaw Sans';
+  src:
+    local('General Sans Regular'),
+    local('GeneralSans-Regular'),
+    url('/fonts/subset-GeneralSans-Regular.woff2') format('woff2'),
+    url('/fonts/subset-GeneralSans-Regular.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-custom {
+  font-family: 'Unilaw Sans', sans-serif;
+}
+.h1A {
+  font-size: clamp(2.5625rem, 5.0625vw, 4.618rem);
+  line-height: 1.2em;
+  letter-spacing: -0.02em;
+}
+
+.h1B {
+  font-size: clamp(2.0625rem, 4.0625vw, 3.928rem);
+  line-height: 1.15em;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(1.8125rem, 3.5625vw, 3.048rem);
+  line-height: 1.3em;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.5625rem, 3.0625vw, 2.55rem);
+  line-height: 1.25em;
+  letter-spacing: -0.008em;
+}
+
+h3 {
+  font-size: clamp(1.3125rem, 2.5625vw, 2.136rem);
+  line-height: 1.3em;
+  letter-spacing: -0.006em;
+}
+
+h4 {
+  font-size: clamp(1.0625rem, 2.0625vw, 1.79rem);
+  line-height: 1.35em;
+  letter-spacing: -0.004em;
+}
+
+h5 {
+  font-size: clamp(0.9375rem, 1.8625vw, 1.497rem);
+  line-height: 1.4em;
+  letter-spacing: 0em;
+}
+
+h6 {
+  font-size: clamp(0.8125rem, 1.5625vw, 1.297rem);
+  line-height: 1.4em;
+  letter-spacing: 0.002em;
+}
+
+span {
+  font-size: clamp(0.8125rem, 1.0625vw, 1.0625rem);
+  line-height: 1.3em;
+  letter-spacing: 0.002em;
+}
+
+p {
+  font-size: clamp(0.6875rem, 0.9625vw, 0.895rem);
+  line-height: 1.5em;
+  letter-spacing: 0.005em;
+}

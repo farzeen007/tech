@@ -1,0 +1,115 @@
+:root {
+  --shadow-soft: 1px 1px 8px rgba(0, 0, 0, 0.05);
+}
+.animated-gradient {
+  background-image:
+    radial-gradient(at 27% 33%, #c52a51 0, transparent 55%),
+    radial-gradient(at 82% 98%, #062968 0, transparent 55%),
+    radial-gradient(at 1% 70%, #8362b4 0, transparent 55%),
+    radial-gradient(at 99% 10%, #279af1 0, transparent 55%),
+    radial-gradient(at 40% 60%, #c52a51 0, transparent 55%),
+    radial-gradient(at 70% 30%, #062968 0, transparent 55%);
+
+  background-size: 300% 300%;
+  animation:
+    move-one 20s infinite ease-in-out,
+    move-two 15s infinite ease-in-out,
+    move-three 25s infinite ease-in-out;
+}
+
+@keyframes move-one {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes move-two {
+  0% {
+    background-position: 50% 100%;
+  }
+  50% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 50% 100%;
+  }
+}
+
+@keyframes move-three {
+  0% {
+    background-position: 80% 20%;
+  }
+  50% {
+    background-position: 20% 80%;
+  }
+  100% {
+    background-position: 80% 20%;
+  }
+}
+
+/* gradient border */
+.gradient-circle {
+  background: linear-gradient(to right, #2563eb, #9333ea, #dc2626);
+  border-radius: 9999px; /* fully rounded */
+  padding: 2px; /* border thickness */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.gradient-circle2 {
+  background: linear-gradient(to right, #2563eb, #9333ea, #dc2626);
+  border-radius: 0.75rem;
+  padding: 3px; /* border thickness */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Main Gradient Style */
+.radialglow-bg {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    circle at 50% 60%,
+    rgba(147, 51, 234, 0.3) 15%,
+    transparent 45%
+  );
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  will-change: background-image;
+}
+.radialglow-bg2 {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    circle at 50% 60%,
+    rgba(36, 99, 235, 0.7),
+    15%,
+    transparent 45%
+  );
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  will-change: background-image;
+}
+
+.radialglow-bg3 {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    circle at 50% 60%,
+    rgba(79, 70, 229, 0.7),
+    /* Tailwind red-500 */ 15%,
+    transparent 45%
+  );
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  will-change: background-image;
+}

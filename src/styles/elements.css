@@ -1,0 +1,253 @@
+.glass-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 26px;
+  border-radius: 0.375rem; /* Tailwind rounded-md */
+  overflow: hidden;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(1.35);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.375rem; /* match card */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Edge light highlight */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+/* Inner glow */
+.glass-card .inner-glow {
+  position: absolute;
+  inset: 2px;
+  border-radius: 0.375rem;
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+/* Main 3D Gradient Button */
+.premium-3d-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.375rem;
+
+  /* Gradient background */
+  background: linear-gradient(145deg, #2563eb, #2563eb);
+
+  /* Depth via inner shadows */
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+
+  color: white;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for 3D lift */
+.premium-3d-btn:hover {
+  background: linear-gradient(145deg, rgb(147 51 234), rgb(37, 99, 235));
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.2),
+    0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Top edge highlight for 3D feel */
+.premium-3d-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Left edge highlight for depth */
+.premium-3d-btn .edge-left {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 2px;
+  height: 80%;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+/* Inner glow shadow for 3D depth */
+.premium-3d-btn .inner-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.375rem;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+/* Main 3D Gradient Button */
+.gradient-3d-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 9px 4px;
+
+  /* Gradient background */
+  background: linear-gradient(145deg, #2563eb, #9333ea, #dc2626);
+
+  /* Depth via inner shadows */
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+
+  color: white;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  transition: all 0.3s ease;
+}
+
+/* Top edge highlight for 3D feel */
+.gradient-3d-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Left edge highlight for depth */
+.gradient-3d-btn .edge-left {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 2px;
+  height: 80%;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+/* Inner glow shadow for 3D depth */
+.gradient-3d-btn .inner-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+
+
+
+
+.card {
+  position: relative;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  border: 3px solid; /* width matters */
+  border-image: linear-gradient(to right, #2563eb, #2563eb, #2563eb) 1;
+  transition: transform 0.5s ease;
+}
+
+/* Horizontal borders */
+.card::before {
+  border-left: none;
+  border-right: none;
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+/* Vertical borders */
+.card::after {
+  border-top: none;
+  border-bottom: none;
+  transform: scaleY(0);
+  transform-origin: center;
+}
+
+.card:hover::before {
+  transform: scaleX(0.95);
+}
+
+.card:hover::after {
+  transform: scaleY(0.95);
+}
+.chat-body {
+  overscroll-behavior: contain; 
+}
+
+
+
+/* Swiper bullets container */
+.custom-swiper-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #cbd5e1; /* gray-400 */
+  border-radius: 9999px; /* full rounded */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Active bullet */
+.custom-swiper-pagination .swiper-pagination-bullet-active {
+  width: 32px; /* expands like your RollingCards */
+  background-color: #1f2937; /* gray-800 */
+}
