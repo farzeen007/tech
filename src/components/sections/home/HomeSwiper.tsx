@@ -77,10 +77,10 @@ const HomeSwiper = () => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-center bg-gray-50 py-10 sm:py-16 lg:py-20">
+    <div className="flex w-full flex-col items-center justify-center bg-white py-10 lg:py-16">
       <section className="container px-4 md:px-6">
         {/* Heading */}
-        <h1 className="t text-left text-gray-900">The all-in-one tech company</h1>
+        <h1 className="text-left text-gray-900">The all-in-one tech company</h1>
         <h1 className="mt-1 text-left text-gray-900">you’ve been looking for</h1>
 
         {/* Tabs */}
@@ -90,10 +90,10 @@ const HomeSwiper = () => {
               <li key={service.href} className="flex-shrink-0">
                 <button
                   onClick={() => handleTabClick(index)}
-                  className={`relative pb-3 whitespace-nowrap transition-all duration-200 light ${
+                  className={`relative pb-3 whitespace-nowrap transition-all duration-200  ${
                     activeIndex === index
                       ? 'text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-blue-600 after:transition-all after:duration-300'
-                      : 'text-gray-500 hover:text-blue-600'
+                      : 'text-gray-700 hover:text-blue-600'
                   }`}
                 >
                   <span> {service.tabLabel}</span>{' '}
@@ -121,7 +121,7 @@ const HomeSwiper = () => {
         >
           {services.map((service) => (
             <SwiperSlide key={service.href}>
-              <div className="relative h-[60vh] min-h-[400px] w-full overflow-hidden rounded-md sm:h-[65vh] md:h-[70vh]">
+              <div className="relative max-h-[600px] min-h-[400px] w-full overflow-hidden rounded-md sm:h-[65vh] md:h-[70vh]">
                 {/* Responsive Background Image */}
                 <Image
                   src={service.imageWeb}
@@ -145,7 +145,7 @@ const HomeSwiper = () => {
                       </div>
                     </h3>
                     <h3 className="mb-4 text-gray-900">{service.subtitle}</h3>
-                    <span className="mb-6 light text-gray-600">{service.description}</span>
+                    <span className="mb-6  text-gray-700">{service.description}</span>
                     <div>
                       <Button href={service.href} variant="secondary" size="md">
                         See Solutions

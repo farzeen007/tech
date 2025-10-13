@@ -120,7 +120,7 @@ export default function AboutHero() {
             <h1 className="h1B medium mb-6 max-w-2xl text-gray-900 lg:max-w-3xl">
               Innovating with Purpose, Excelling with Impact
             </h1>
-            <h6 className="light mb-4 max-w-xl text-gray-600 lg:max-w-4xl">
+            <h6 className="mb-4 max-w-xl text-gray-700 lg:max-w-4xl">
               We are dedicated to transforming ideas into impactful digital solutions that empower
               businesses, elevate user experiences, and redefine industry standards.
             </h6>
@@ -151,33 +151,33 @@ export default function AboutHero() {
             <h1 ref={headingRef} className="h1A">
               Powering <br /> the Future of Technology
             </h1>
-            <span ref={subtitleRef} className="light mt-4 max-w-xl">
+            <h6 ref={subtitleRef} className=" mt-4 max-w-xl">
               Secure, Scalable, and Smart Solutions for Modern Enterprises
-            </span>
+            </h6>
           </div>
         </div>
 
         {/* Next Section */}
         <div
           ref={nextRef}
-          className="relative z-10 flex h-screen w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)]  bg-blend-overlay"
+          className="relative z-10 flex h-screen w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] bg-blend-overlay"
         >
           <div className="container mx-auto h-full px-4 py-12 lg:py-24">
-            <div className="flex flex-col gap-10 h-full lg:flex-row lg:gap-16 justify-between">
+            <div className="flex h-full flex-col justify-between gap-10 lg:flex-row lg:gap-16">
               {/* Left Column */}
               <div className="flex flex-1 flex-col justify-center">
                 <h1 className="medium mb-6 text-gray-50 md:max-w-[600px]">
                   Advancing technology through innovation.
                 </h1>
 
-                <span className="light mb-4 max-w-full text-sm text-gray-300 sm:text-base md:max-w-[600px]">
+                <span className="mb-4 max-w-full text-gray-300 md:max-w-[600px]">
                   We prioritize collaboration, transparency, and innovation to build trust and
                   deliver future-ready, data-driven solutions. By merging technical expertise with
                   strategic insight, we create scalable, efficient outcomes that consistently exceed
                   client expectations.
                 </span>
 
-                <span className="light mb-6 max-w-full text-sm text-gray-300 sm:text-base md:max-w-[600px] lg:mb-12">
+                <span className="mb-6 max-w-full text-gray-300 md:max-w-[600px] lg:mb-12">
                   Our multidisciplinary team thrives on creativity, precision, and continuous
                   learning, leveraging emerging trends and technologies to craft innovative,
                   high-impact solutions that empower organizations to grow, optimize, and succeed in
@@ -188,20 +188,18 @@ export default function AboutHero() {
                 <div className="grid grid-cols-2 gap-5 sm:gap-10">
                   {stats.map((stat) => (
                     <div key={stat.label} className="flex flex-col items-start">
-                      <h3 className="mb-2  text-gray-100 ">{stat.number}</h3>
-                      <span className=" text-gray-300 ">{stat.label}</span>
-                      {stat.label2 && (
-                        <span className=" text-gray-300">{stat.label2}</span>
-                      )}
+                      <h3 className="mb-2 text-gray-100">{stat.number}</h3>
+                      <span className="text-gray-300">{stat.label}</span>
+                      {stat.label2 && <span className="text-gray-300">{stat.label2}</span>}
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Right Column */}
-              <div className="flex flex-1 flex-col md:flex-row lg:flex-col items-center justify-center gap-10">
+              <div className="flex flex-1 flex-col items-center justify-center gap-10 md:flex-row lg:flex-col">
                 {/* Mission Image */}
-                <div className="relative h-20 w-full overflow-hidden rounded-md md:h-30 lg:h-full">
+                <div className="relative h-20 w-full overflow-hidden rounded-md md:h-30 lg:h-90">
                   <div ref={missionImgRef} className="relative h-full w-full">
                     <Image
                       src="/images/hero/missionvission.avif"
@@ -218,13 +216,13 @@ export default function AboutHero() {
                 <div className="flex flex-row gap-6 sm:flex-row sm:justify-between">
                   <div className="flex flex-1 flex-col gap-2">
                     <h5 className="medium text-gray-100">Mission</h5>
-                    <span className="light text-gray-300">
+                    <span className="text-gray-300">
                       Empowering businesses through technology and innovation.
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col gap-2">
                     <h5 className="medium text-gray-100">Vision</h5>
-                    <span className="light text-gray-300">
+                    <span className="text-gray-300">
                       To be a global leader in delivering innovative software solutions.
                     </span>
                   </div>

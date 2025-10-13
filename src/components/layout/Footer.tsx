@@ -46,9 +46,17 @@ const companyLinks = [
 ];
 
 const socialIcons = [
-  { href: 'https://www.facebook.com/people/Unilaw-Technologies/61563823026050/', alt: 'Facebook', src: '/icons/facebook.png' },
+  {
+    href: 'https://www.facebook.com/people/Unilaw-Technologies/61563823026050/',
+    alt: 'Facebook',
+    src: '/icons/facebook.png',
+  },
   { href: 'https://www.instagram.com/unilawtech/', alt: 'Instagram', src: '/icons/instagram.png' },
-  { href: 'https://www.linkedin.com/company/unilaw-technologies', alt: 'LinkedIn', src: '/icons/linkedin.png' },
+  {
+    href: 'https://www.linkedin.com/company/unilaw-technologies',
+    alt: 'LinkedIn',
+    src: '/icons/linkedin.png',
+  },
   { href: 'https://x.com/unilawtech', alt: 'Twitter', src: '/icons/twitter.png' },
 ];
 
@@ -161,9 +169,11 @@ export default function Footer() {
                 <div className="text-neutral-400">
                   <span className="text-neutral-300">USA</span>
                   <p className="mt-2">
-                    506 Delavan Ave, Newark,
+                    506 Delavan Ave,
+                    <br /> Newark,
                     <br /> NJ 07107, USA
                   </p>
+                  <p>Email: info@unilawtech.com</p>
                 </div>
               </div>
 
@@ -175,13 +185,14 @@ export default function Footer() {
                     <br /> Carnival Infopark Phase 2, Infopark,
                     <br /> Kochi, Kerala, 682042, India
                   </p>
+                  <p>Email: info@unilawtech.com</p>
                 </div>
                 <div className="mt-4 flex w-full justify-start space-x-4 text-neutral-300">
                   {socialIcons.map((icon, idx) => (
                     <Link
                       key={idx}
                       href={icon.href}
-                      target='blank'
+                      target="blank"
                       aria-label={icon.alt}
                       className="h-6 w-6 opacity-80 transition-colors hover:opacity-50"
                     >

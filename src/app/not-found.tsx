@@ -155,7 +155,7 @@ export default function NotFound() {
       <div className="mx-auto flex max-w-2xl flex-col text-center">
         <h1 className="mb-4">404 - Page Not Found</h1>
 
-        <span className="light mb-10">
+        <span className=" mb-10">
           Oops! Robo, your personal robot, couldn’t find the page you’re looking for. Please check
           the URL or return to the homepage.
         </span>

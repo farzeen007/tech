@@ -63,27 +63,26 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
             <Image
               src={imageUrl}
               alt={post.title}
-              // LCP Optimization: priority={true} remains for the main image
               priority={true} 
               fill
               className="mt-[75px] mb-4 h-full w-full object-cover"
               style={{ objectFit: 'cover' }}
               sizes="(max-width: 768px) 100vw, 100vw"
             />
-            <div className="absolute top-0 z-20 h-full w-full bg-gradient-to-t from-slate-900/80 to-slate-900/5"></div>
+            <div className="absolute top-0 z-20 h-full w-full bg-gradient-to-r from-black/40 to-transparent"></div>
             <div className="absolute top-0 z-30 flex h-full w-full items-end justify-center">
               <div className="container grid grid-cols-4 pb-10">
-                <h2 className="col-span-2 text-gray-100">{post.title}</h2>
+                <h1 className="col-span-2 text-gray-100">{post.title}</h1>
                 <div className="col-span-1"></div>
                 <div className="col-span-1 flex items-end justify-end gap-3">
-                  <div className="flex h-10 w-10 min-w-10 items-center justify-center rounded-full bg-[#062968] text-xl font-semibold text-white">
-                    {post?.author?.name ? post.author.name[0] : 'U'}
+                  <div className="flex h-12 w-12 min-w-10 items-center justify-center rounded-full bg-[#062968]  text-white border-2 border-white">
+                    <h6>{post?.author?.name ? post.author.name[0] : 'U'}</h6>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-medium text-gray-100">
+                    <span className=" text-gray-100">
                       {post?.author?.name || 'UNILAW'}
                     </span>
-                    <p className="font-light text-gray-100">{dateString}</p>
+                    <p className=" text-gray-100">{dateString}</p>
                   </div>
                 </div>
               </div>
@@ -92,8 +91,8 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
         </div>
 
         {/* Main Content */}
-        <div className="container grid grid-cols-1 lg:grid-cols-3">
-          <div className="col-span-2 container">
+        <div className="container  grid grid-cols-1 lg:grid-cols-5 lg:gap-30">
+          <div className="col-span-3 lg:pt-30">
             <main className="px-4 py-8">
               <span
                 dangerouslySetInnerHTML={{ __html: post?.content || '' }}
@@ -103,8 +102,9 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
           </div>
 
           {/* Related Posts */}
-          <aside className="col-span-1 ml-0 flex w-full flex-col pt-12 pb-12 lg:ml-4 lg:pt-32 lg:pb-0">
-            <h2 className="pb-6 text-2xl font-semibold">Related Posts</h2>
+          <aside className="col-span-2  ml-0 flex w-full flex-col pt-12 pb-12 lg:ml-4 lg:pt-32 lg:pb-0">
+           <div className="sticky top-30">
+             <h2 className="pb-6 ">Related Posts</h2>
             <div className="flex flex-col gap-2">
               {similarPosts.length > 0 ? (
                 similarPosts.map((item: SimilarPost) => (
@@ -141,6 +141,7 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
                 </div>
               )}
             </div>
+           </div>
           </aside>
         </div>
       </div>

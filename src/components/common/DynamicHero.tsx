@@ -134,7 +134,7 @@ const DynamicHero: FC<DynamicHeroProps> = ({ pathname: propPathname }) => {
             <span className="rounded-full bg-white px-4 py-2 text-gray-900">{content.badge}</span>
           </div>
           <h1 className="h1B medium mb-6 max-w-2xl text-gray-100 lg:max-w-3xl">{content.title}</h1>
-          <h6 className="light mb-4 max-w-2xl text-gray-100 lg:max-w-4xl">{content.subtitle}</h6>
+          <h6 className=" mb-4 max-w-2xl text-gray-100 lg:max-w-4xl">{content.subtitle}</h6>
         </header>
       </div>
     </section>

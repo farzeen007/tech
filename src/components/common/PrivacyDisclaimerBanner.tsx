@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 
 const POPUP_STORAGE_KEY = 'privacyDisclaimerAccepted';
-const POPUP_EXPIRY_DAYS = 10; // in days
+const POPUP_EXPIRY_DAYS = 30; // in days
 
 const PrivacyDisclaimerBanner: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -72,7 +72,7 @@ const PrivacyDisclaimerBanner: React.FC = () => {
                 checked={privacyAccepted}
                 onChange={(e) => setPrivacyAccepted(e.target.checked)}
               />
-              <p className="light text-sm sm:text-base">
+              <p className=" text-sm sm:text-base">
                 I agree to the{' '}
                 <Link
                   href="/privacy-policy"
@@ -91,7 +91,7 @@ const PrivacyDisclaimerBanner: React.FC = () => {
             <button
               onClick={handleAccept}
               disabled={!privacyAccepted}
-              className={`light px-6 py-1 text-white transition-colors duration-500 ${
+              className={` px-6 py-1 text-white transition-colors duration-500 ${
                 privacyAccepted
                   ? 'cursor-pointer bg-blue-700  hover:bg-blue-800'
                   : 'cursor-not-allowed border border-gray-700'
@@ -102,7 +102,7 @@ const PrivacyDisclaimerBanner: React.FC = () => {
 
             <button
               onClick={handleClose}
-              className="light cursor-pointer border border-gray-700 px-6 py-1 text-gray-500 transition-colors duration-300 hover:bg-gray-700 hover:text-gray-100"
+              className=" cursor-pointer border border-gray-700 px-6 py-1 text-gray-500 transition-colors duration-300 hover:bg-gray-700 hover:text-gray-100"
             >
               <span>Ignore</span>
             </button>

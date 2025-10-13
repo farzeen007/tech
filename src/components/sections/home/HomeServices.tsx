@@ -136,7 +136,7 @@ const ServiceCard = React.memo(({ service, index }: { service: Service; index: n
           </div>
         </div>
         <h5 className="medium mb-4 text-gray-900">{service.title}</h5>
-        <span className="light text-gray-600">{service.description}</span>
+        <span className=" text-gray-700">{service.description}</span>
       </div>
     </Link>
   );
@@ -169,7 +169,7 @@ export default function ServicesGrid() {
           <h1 className="medium mb-6 text-gray-900">
             Innovative Technology Solutions to <br /> Drive Your Growth
           </h1>
-          <h6 className="mb-4 light max-w-4xl text-gray-600">
+          <h6 className="mb-4  max-w-4xl text-gray-700">
             We provide innovative technology solutions that streamline operations, enhance
             efficiency, and drive business growth through software, IT infrastructure, and expert
             consulting.

@@ -68,7 +68,7 @@ export default function HeroSwiper() {
                 <div className="relative container mx-auto flex h-full flex-col justify-center px-6 text-white">
                   <h1 className="h1B medium">{slide.title1}</h1>
                   <h1 className="h1B medium mb-6">{slide.title2}</h1>
-                  <h6 className="light mb-10 max-w-2xl">{slide.desc}</h6>
+                  <h6 className=" mb-10 max-w-2xl">{slide.desc}</h6>
                   <a
                     href="/contact"
                     className="w-fit border border-gray-100 px-6 py-3 text-gray-100 transition-colors duration-300 hover:border-transparent hover:bg-white hover:text-black"

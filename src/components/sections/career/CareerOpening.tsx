@@ -133,7 +133,7 @@ export default function CareerOpening() {
         <div className="container">
           <div className="flex flex-col items-center gap-5 p-3 lg:gap-10 lg:p-5">
             {filteredJobs.length === 0 && (
-              <span className="light mt-10 text-gray-600">
+              <span className=" mt-10 text-gray-700">
                 OOPS! - No job openings found matching your search criteria.
               </span>
             )}
@@ -164,20 +164,20 @@ export default function CareerOpening() {
                           el.style.height = '120px';
                         }
                       }}
-                      className="relative overflow-hidden text-gray-600 transition-none duration-0"
+                      className="relative overflow-hidden text-gray-700 transition-none duration-0"
                       // NOTE: Removed inline style 'style={{ height: isExpanded ? undefined : 120 }}'
                       // and replaced it with a ref callback for CLS stability.
                       id={`job-content-${job.id}`}
                     >
                       <div className="mb-4 lg:mb-10">
-                        <span className="light">{job.description}</span>
+                        <span >{job.description}</span>
                       </div>
 
                       <div className="mb-4 lg:mb-10">
-                        <h4 className="light mb-1">Key Responsibilities:</h4>
+                        <h4 className=" mb-1">Key Responsibilities:</h4>
                         <ol className="list-decimal pl-5">
                           {job.responsibilities.map((res, i) => (
-                            <li className="light" key={i}>
+                            <li key={i}>
                               {res}
                             </li>
                           ))}
@@ -185,10 +185,10 @@ export default function CareerOpening() {
                       </div>
 
                       <div className="mb-4">
-                        <h4 className="light mb-1">Skills & Qualifications:</h4>
+                        <h4 className=" mb-1">Skills & Qualifications:</h4>
                         <ol className="list-decimal pl-10 text-left">
                           {job.skills.map((skill, i) => (
-                            <li className="light" key={i}>
+                            <li key={i}>
                               {skill}
                             </li>
                           ))}
@@ -204,7 +204,7 @@ export default function CareerOpening() {
                     </div>
 
                     {/* Footer */}
-                    <div className="mt-5 flex flex-wrap gap-5 lg:gap-10 border-t border-gray-300 pt-4 text-sm font-medium text-gray-600">
+                    <div className="mt-5 flex flex-wrap gap-5 lg:gap-10 border-t border-gray-300 pt-4 text-sm font-medium text-gray-700">
                       <div className='flex flex-row gap-3'>
                           <Image
                             src={'/icons/remote.png'}
@@ -214,7 +214,7 @@ export default function CareerOpening() {
                             priority
                             className="object-cover h-5 w-5"
                           />
-                        <span className='light'>{job.location}</span>
+                        <span className=''>{job.location}</span>
                       </div>
                       <div className='flex flex-row gap-3'>
                           <Image
@@ -225,7 +225,7 @@ export default function CareerOpening() {
                             priority
                             className="object-cover h-5 w-5"
                           />
-                        <span className='light'>{job.type}</span>
+                        <span>{job.type}</span>
                       </div>
                      
                     </div>

@@ -39,7 +39,7 @@ const ValueCard = memo(function ValueCard({ title, description }: Value) {
       className="transition-transform duration-300 hover:-translate-y-2"
       aria-labelledby={`value-${title}`}
     >
-      <div className="relative aspect-[4/3] h-[150px] w-full overflow-hidden">
+      <div className="relative aspect-[4/3] h-[100px] w-full overflow-hidden">
         <div className="absolute z-10 h-full w-full bg-black/10" />
         <Image
           src={'/images/cards/about-value.avif'}
@@ -55,7 +55,7 @@ const ValueCard = memo(function ValueCard({ title, description }: Value) {
         <h5 id={`value-${title}`} className="medium mb-4 text-gray-900">
           {title}
         </h5>
-        <span className="light text-gray-600">{description}</span>
+        <span className="text-gray-700">{description}</span>
       </div>
     </article>
   );
@@ -72,7 +72,7 @@ export default function AboutValues() {
         <div className="container">
           <div className="flex flex-col items-center text-center">
             <h1 className="h1B medium mb-6 text-gray-900">Our Values</h1>
-            <h6 className="light mb-10 max-w-2xl text-gray-600 lg:mb-20">
+            <h6 className="mb-10 max-w-2xl text-gray-700 lg:mb-20">
               These core principles guide everything we do, shaping our strategy, decisions, and
               impact on clients and communities.
             </h6>
@@ -97,7 +97,7 @@ export default function AboutValues() {
           <br />
         </h1>
         <h1 className="medium mb-6 text-gray-900">Your Business?</h1>
-        <h6 className="light mb-10 text-gray-600 lg:mb-20">
+        <h6 className="mb-10 text-gray-700 lg:mb-20">
           Contact us today to learn how we can help you navigate the complexities of technology{' '}
           <br />
           and achieve your goals with confidence.
@@ -106,15 +106,15 @@ export default function AboutValues() {
         <div className="mb-10 flex w-full flex-row justify-between gap-5 lg:mb-20">
           <div className="flex-1">
             <h1 className="medium mb-4 text-gray-900">40 M+</h1>
-            <span className="light text-gray-600">User Interactions Made</span>
+            <span className="text-gray-700">User Interactions Made</span>
           </div>
           <div className="flex-1">
             <h1 className="medium mb-4 text-gray-900">50+</h1>
-            <span className="light text-gray-600">AI Solutions</span>
+            <span className="text-gray-700">AI Solutions</span>
           </div>
           <div className="flex-1">
             <h1 className="medium mb-4 text-gray-900">100%</h1>
-            <span className="light text-gray-600"> Customer Satisfaction Rate</span>
+            <span className="text-gray-700"> Customer Satisfaction Rate</span>
           </div>
         </div>
 

@@ -175,7 +175,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Data Center Management Company?',
+      title: 'Why choose Unilaw as your Data Center Management company?',
       description:
         'We specialize in remote-first operations, allowing you to cut costs on physical staff while ensuring enterprise-grade management. Our team of certified engineers proactively prevents issues rather than reacting to them, giving your business uninterrupted performance.',
     },
@@ -380,7 +380,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Cloud Services Company?',
+      title: 'Why choose Unilaw as your Cloud Services company?',
       description:
         'Unlocking cloud potential requires more than migration—it demands smart execution, cost control, and strong security. Cloud service providers offer tailored cloud solutions that scale easily and meet enterprise-grade compliance and performance needs.',
     },
@@ -766,7 +766,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Web Hosting Support Company?',
+      title: 'Why choose Unilaw as your Web Hosting Support company?',
       description:
         'At Unilaw Technologies, we operate as your extended hosting team—remote, responsive, and relentlessly reliable. Our experts integrate seamlessly into your operations, providing round-the-clock support without the overhead of hiring in-house staff. Whether you are managing a single site or a complex multi-domain setup, we ensure your hosting environment runs smoothly, securely, and without interruption.',
     },
@@ -791,7 +791,7 @@ export const servicedata = [
         {
           title: 'Dedicated cloud engineers',
           description:
-            'Our cloud specialists proactively manage your infrastructure, ensuring optimal performance, scalability, and security. With deep expertise across platforms, they handle configurations, updates, and monitoring—so your environment stays resilient, cost-efficient, and aligned with evolving business needs',
+            'Our cloud specialists proactively manage your infrastructure, ensuring optimal performance, scalability, and security. With deep expertise across platforms, they handle configurations, updates, and monitoring—so your environment stays resilient, cost-efficient, and aligned with evolving business needs.',
           icon: '/icons/services/cloud-engineers.png',
         },
         {
@@ -804,6 +804,12 @@ export const servicedata = [
           title: 'System administrators and support engineers',
           description:
             'Experienced system admins maintain server health, monitor performance, and manage updates. Our support engineers troubleshoot issues swiftly—whether user-facing or backend—minimizing downtime and keeping your applications running smoothly across all environments.',
+          icon: '/icons/services/admin.png',
+        },
+        {
+          title: 'Full-Stack IT Developers',
+          description:
+            'Skilled full-stack developers build and optimize web, mobile, and enterprise applications with clean code, robust performance, and timely delivery—ensuring scalable, reliable, and business-driven software solutions.',
           icon: '/icons/services/admin.png',
         },
         {
@@ -821,37 +827,37 @@ export const servicedata = [
         {
           title: 'Certified and vetted professionals',
           description:
-            'All engineers are certified in their domains. Clients receive expertise without lengthy recruitment.',
+            'All engineers are certified experts, delivering high-quality solutions without delays in recruitment or onboarding processes.',
           icon: '/images/feature/webhost3.avif',
         },
         {
           title: 'Flexible engagement models',
           description:
-            'Hire hourly, monthly, or per project. This ensures maximum flexibility and cost control.',
+            'Hire professionals hourly, monthly, or per project, ensuring maximum flexibility, efficiency, and cost control for your business.',
           icon: '/images/feature/hire3.avif',
         },
         {
           title: 'Cost-effective remote hiring',
           description:
-            'Save on recruitment and in-house staffing costs. Get expert help only when you need it.',
+            'Reduce recruitment and staffing costs by hiring skilled engineers remotely, only when your project or operations require them.',
           icon: '/images/feature/erp6.avif',
         },
         {
           title: 'Round-the-clock availability',
           description:
-            'Engineers are available across time zones. You get true 24/7 coverage for operations.',
+            'Engineers operate across time zones, providing seamless 24/7 coverage and support for continuous business operations worldwide.',
           icon: '/images/feature/cloudmig1.avif',
         },
         {
           title: 'Quick onboarding process',
           description:
-            ' Engineers integrate smoothly with your teams. Most are deployable within days of request.',
+            'Engineers integrate rapidly with your team, typically deployable within days, ensuring minimal downtime and fast project starts.',
           icon: '/images/feature/hire2.avif',
         },
         {
           title: 'Wide expertise across IT domains',
           description:
-            'From cloud to DevOps and server administration, we cover all needs. Businesses gain access to multi-skilled talent.',
+            'Our talent spans cloud, DevOps, and server administration, giving businesses access to versatile, multi-skilled IT professionals.',
           icon: '/images/feature/hire1.avif',
         },
       ],
@@ -860,56 +866,11 @@ export const servicedata = [
       title: 'Tech Stack',
       description: 'Our engineers are trained in modern technologies across IT and cloud',
       banner: '/sidebanner/AI Development Services.jpg',
-      categories: [
-        // {
-        //   name: 'Cloud',
-        //   items: [
-        //     {
-        //       title: 'AWS, Azure, GCP',
-        //       description:
-        //         'AWS, Azure, and GCP offer scalable cloud infrastructure, advanced security, and global reach. These platforms support seamless deployment, automated resource management, and real-time monitoring—ideal for businesses seeking flexibility, performance, and cost-effective cloud solutions across diverse operational needs.',
-        //       icon: '/icons/techstack/Azure.svg',
-        //     },
-        //   ],
-        // },
-        // {
-        //   name: 'DevOps',
-        //   items: [
-        //     {
-        //       title: 'Docker, Kubernetes, Jenkins, Terraform',
-        //       description:
-        //         'Docker creates lightweight containers for applications. Kubernetes orchestrates and scales those containers. Jenkins automates integration and testing. Terraform defines infrastructure as code, enabling consistent, repeatable deployments across cloud and on-prem environments.',
-        //       icon: '/icons/techstack/Docker.svg',
-        //     },
-        //   ],
-        // },
-        // {
-        //   name: 'Servers & Hosting',
-        //   items: [
-        //     {
-        //       title: 'Linux, Windows Server, Apache, Nginx',
-        //       description:
-        //         'Linux and Windows Server provide stable OS environments. Apache and Nginx manage web traffic efficiently, enabling secure, scalable hosting for applications across enterprise, cloud, and hybrid infrastructure setups.',
-        //       icon: '/icons/techstack/Linux.svg',
-        //     },
-        //   ],
-        // },
-        // {
-        //   name: 'Databases',
-        //   items: [
-        //     {
-        //       title: 'MySQL, PostgreSQL, MongoDB, MSSQL',
-        //       description:
-        //         'MySQL and PostgreSQL support structured relational data. MongoDB handles flexible NoSQL storage. MSSQL delivers enterprise-grade performance. These databases ensure reliable data management, fast queries, and scalable architecture for diverse application needs.',
-        //       icon: '/icons/techstack/MySQL.svg',
-        //     },
-        //   ],
-        // },
-      ],
+      categories: [],
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Company?',
+      title: 'Why Unilaw is the right Partner for your Business?',
       description:
         'As a trusted outsource service company, certified engineers are onboarded within days—eliminating recruitment delays and overhead. Remote specialists integrate seamlessly with in-house teams, scaling operations with agility and precision. Flexible hiring models—hourly, monthly, or project-based—offer control over cost and commitment. With proven expertise across cloud, DevOps, servers, and databases, enterprise-grade results are delivered efficiently. Streamline operations, reduce risk, and grow faster—without the burden of full-time hiring.',
     },
@@ -1097,7 +1058,7 @@ export const servicedata = [
               title: 'PostgreSQL',
               description:
                 'Advanced relational database supporting structured AI datasets, complex queries, and analytical workloads with reliability, extensibility, and robust integration with AI pipelines.',
-              icon: '/icons/techstack/postgresSQL.svg',
+              icon: '/icons/techstack/PostgresSQL.svg',
             },
             {
               title: 'MySQL',
@@ -1115,9 +1076,8 @@ export const servicedata = [
         },
       ],
     },
-
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your AI Products And Services Company?',
+      title: 'Why choose Unilaw as your AI Products and Services company?',
       description:
         'At UNILAW Technologies, we deliver AI-powered solutions that drive real business results. Our team crafts tailored strategies combining automation, analytics, and intelligent decision-making. From consultation to deployment and optimization, we help you harness AI to transform operations, enhance customer experiences, and achieve sustainable growth.',
     },
@@ -1294,7 +1254,7 @@ export const servicedata = [
               title: 'Oracle APEX / Oracle Cloud UI ',
               description:
                 'Oracle’s front-end frameworks provide responsive, interactive dashboards and applications, enabling efficient visualization of ERP data, real-time reporting, and enhanced user experience across enterprise systems.',
-              icon: '/icons/techstack/oracle.svg',
+              icon: '/icons/techstack/Oracle.svg',
             },
             {
               title: 'Angular / React.js',
@@ -1390,7 +1350,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your ERP solution Company?',
+      title: 'Why choose Unilaw as your ERP solution company?',
       description:
         'UNILAW delivers tailored ERP solutions—cloud-based or on platforms like SAP, Odoo, and Oracle—that streamline operations, boost productivity, and ensure security. Our team provides customized implementations, seamless integration, and real-time analytics, empowering data-driven decisions and long-term growth.',
     },
@@ -1427,7 +1387,7 @@ export const servicedata = [
         {
           title: 'Mobile Commerce Solutions',
           description:
-            'Develop responsive websites and cross-platform apps that provide fast-loading, seamless mobile shopping experiences, allowing customers to browse, select, and purchase products efficiently.',
+            'Our mobile commerce solutions feature cross-platform apps built with Flutter, delivering fast, seamless shopping experiences on any device. Customers can easily browse, select, and purchase products, enhancing satisfaction and maximizing mobile sales opportunities.',
           icon: '/icons/services/mobile-ecom.png',
         },
         {
@@ -1599,7 +1559,7 @@ export const servicedata = [
     hero: {
       title: 'Mobile App Development',
       subtitle: 'Next-Gen App Solutions',
-      description: `At UNILAW Technologies, we provide end-to-end mobile app development services that turn your ideas into high-performance, scalable applications. Whether it’s a sleek iOS app, an Android solution, or a cross-platform platform, these services create engaging digital experiences that integrate advanced technologies such as AI, cloud computing, and analytics.The process begins with understanding your goals—whether it’s boosting customer engagement, streamlining workflows, or implementing AI-driven features like personalized recommendations and predictive insights. Every design, feature, and technical decision is tailored to meet your objectives.`,
+      description: `At UNILAW Technologies, we provide end-to-end mobile app development services that turn your ideas into high-performance, scalable applications. Whether it’s a sleek iOS app, an Android solution, or a cross-platform platform, these services create engaging digital experiences that integrate advanced technologies such as AI, cloud computing, and analytics. The process begins with understanding your goals—whether it’s boosting customer engagement, streamlining workflows, or implementing AI-driven features like personalized recommendations and predictive insights. Every design, feature, and technical decision is tailored to meet your objectives.`,
       descriptionsub: `Applications developed through our mobile app development services are visually appealing, intuitive, and optimized for fast performance across all devices. Cloud integration ensures scalability, real-time updates, and secure data handling, while built-in analytics provide actionable insights for continuous improvement. UNILAW Technologies brings your mobile vision to life, driving growth and delivering lasting user value.`,
       image: '/images/banner/bannera9.avif',
     },
@@ -1768,7 +1728,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Mobile App Development Company?',
+      title: 'Why choose Unilaw as your Mobile App Development company?',
       description:
         'UNILAW Technologies, a leading mobile app developer, creates high-performance, AI-driven apps that are visually appealing, functional, and future-ready. From concept to launch, we deliver scalable, secure, and engaging solutions that boost conversions and drive business growth.',
     },
@@ -1972,7 +1932,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Web Design And Development Company?',
+      title: 'Why choose Unilaw as your Web Design and Development company?',
       description:
         'UNILAW Technologies builds secure, scalable, and high-performing websites that combine aesthetics with functionality. With intuitive designs, AI-driven features, SEO optimization, and seamless user experiences, we create platforms that engage visitors, boost conversions, and drive long-term growth.',
     },
@@ -2040,7 +2000,7 @@ export const servicedata = [
       items: [],
     },
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Company?',
+      title: 'Why Unilaw is the right Partner for your Business?',
       description:
         'Because we care about your success, our dedicated team is committed to providing exceptional support and maintenance, ensuring your technology is always an asset, never a hindrance. With Unilaw Technologies, you’re in safe hands, backed by expert-driven solutions tailored to meet your business needs. We focus on proactive optimization, seamless integration, and reliable performance to keep your systems running smoothly.',
     },
@@ -2053,7 +2013,7 @@ export const servicedata = [
     id: 'it-staff-augmentation',
     hero: {
       title: 'IT Staff Augmentation',
-      subtitle: 'Scale Your Software Development and Cloud Operations with Expert IT TalentRapidly',
+      subtitle: 'Scale Your Software Development and Cloud Operations with Expert IT Talent Rapidly',
       description: `Unilaw Technologies provides flexible IT staff augmentation services to help your business scale quickly and efficiently. Our services enable you to expand your development and cloud operations capabilities without the overhead of full-time hiring. Whether you need skilled software developers or experienced DevOps engineers specializing in cloud environments, our vetted professionals integrate seamlessly with your existing teams.`,
       descriptionsub: `We deliver the right talent tailored to your project requirements, enabling faster deployment, enhanced productivity, and operational excellence. With Unilaw Technologies, businesses gain access to top-tier IT expertise on-demand, ensuring agility, cost-effectiveness, and continued innovation.`,
       image: '/images/banner/bannera3.avif',
@@ -2095,7 +2055,7 @@ export const servicedata = [
       items: [],
     },
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Company?',
+      title: 'Why Unilaw is the right Partner for your Business?',
       description:
         'Unilaw Technologies offers tailored IT staff augmentation services with top-tier talent to meet your unique needs. We ensure efficiency, seamless collaboration, and exceptional results, empowering your team to thrive in a fast-paced environment. Partner with us to unlock unmatched growth opportunities and build the perfect team. Our experts integrate quickly with your existing workflows, providing specialized skills exactly when you need them.With flexible engagement models, businesses can scale resources up or down, reduce operational costs, and accelerate project delivery without compromising quality.',
     },
@@ -2162,7 +2122,7 @@ export const servicedata = [
       items: [],
     },
     whyChooseUs: {
-      title: 'Why Choose Unilaw as your Company?',
+      title: 'Why Unilaw is the right Partner for your Business?',
       description:
         'When you choose UNILAW Technologies, you’re choosing a partner who genuinely cares about your success. Our approach is collaborative, transparent, and focused on delivering results that matter. Let us help you turn your technology challenges into opportunities for growth. With UNILAW Technologies, you gain a trusted advisor dedicated to your long-term success in an ever-evolving digital landscape. We look forward to partnering with you on your journey to innovation and excellence.',
     },

@@ -293,14 +293,14 @@ export default function Header() {
             </li>
 
             {/* Home */}
-            <li className="group flex h-full items-center">
+            {/* <li className="group flex h-full items-center">
               <Link
                 href="/"
                 className={`flex h-full items-center px-1 py-2 lg:px-3 ${linkStyle} ${isTransparent ? 'hover:text-blue-300' : 'hover:text-blue-600'}`}
               >
                 <span>Home</span>
               </Link>
-            </li>
+            </li> */}
 
             {/* Other nav items */}
             {NAV_ITEMS.map((item) => (

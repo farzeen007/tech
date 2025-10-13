@@ -52,7 +52,7 @@ export default function HomeSubHero() {
                   </div>
                 </div>
                 <h4 className="mb-4">{feature.title}</h4>
-                <span className="light text-gray-430 mb-6">{feature.description}</span>
+                <span className=" text-gray-430 mb-6">{feature.description}</span>
                 <Link
                   href="/contact"
                   className="inline-flex items-center font-medium text-white transition-colors hover:text-blue-600"

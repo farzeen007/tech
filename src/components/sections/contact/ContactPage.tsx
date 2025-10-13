@@ -203,7 +203,7 @@ export default function ContactPage() {
               </div>
 
               {/* Privacy Policy */}
-              <div className="flex items-start gap-2 pt-2 text-sm text-gray-600">
+              <div className="flex items-start gap-2 pt-2 text-sm text-gray-700">
                 <input
                   {...register('agree')}
                   type="checkbox"
@@ -239,7 +239,7 @@ export default function ContactPage() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="light w-fit border border-gray-900 px-10 py-5 text-gray-900 transition-colors duration-300 hover:border-transparent hover:bg-gradient-to-r hover:from-blue-700 hover:to-blue-700 hover:text-white lg:mt-10"
+                className=" w-fit border border-gray-900 px-10 py-5 text-gray-900 transition-colors duration-300 hover:border-transparent hover:bg-gradient-to-r hover:from-blue-700 hover:to-blue-700 hover:text-white lg:mt-10"
                 disabled={isSubmitting || !captchaToken}
               >
                 {isSubmitting ? 'Sending...' : 'Send Your Message'}
@@ -265,7 +265,7 @@ export default function ContactPage() {
           <div className="flex items-center justify-center py-14 lg:min-h-screen lg:p-4">
             <div className="flex h-full flex-col items-center justify-center text-center lg:items-end">
               <div className="mb-8 flex flex-col items-center text-center lg:mb-16 lg:items-end lg:text-end">
-                <span className="max-w-sm leading-relaxed text-gray-600 lg:max-w-md">
+                <span className="max-w-sm leading-relaxed text-gray-700 lg:max-w-md">
                   Whether you’re evaluating emerging technologies, implementing digital solutions,
                   or seeking strategic consultation—our technology experts are here to provide
                   comprehensive guidance and support.

@@ -13,6 +13,7 @@ import 'swiper/css/pagination';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { RobotSVG } from '@/app/not-found';
+import GlareHover from '@/components/common/GlareHover';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,7 @@ const Card = memo<{ feature: FeatureItem }>(({ feature }) => {
       </div>
       <div className="h-full min-h-[200px] bg-gray-50 p-6 lg:min-h-[300px] lg:p-8">
         <h5 className="mb-4 text-gray-900">{feature.title}</h5>
-        <span className="light text-gray-600">{feature.description}</span>
+        <span className="text-gray-700">{feature.description}</span>
       </div>
     </article>
   );
@@ -88,23 +89,33 @@ const ServiceOfferingItem = memo<{
   feature: { icon: string; title?: string; description?: string };
   index: number;
 }>(({ feature, index }) => (
-  <article className="flex min-h-[300px] flex-col gap-4 rounded-2xl border border-gray-500 p-6 transition-transform duration-300 hover:-translate-y-2 lg:p-10">
-    <div className="relative mb-2 h-16 w-16 overflow-hidden rounded-full border border-gray-500 p-5 lg:h-20 lg:w-20">
-      <Image
-        src={feature.icon}
-        alt={feature.title ?? `service-offering-${index}`}
-        fill
-        className="object-contain p-5"
-        sizes="64px"
-        quality={80}
-        loading="lazy"
-        placeholder="blur"
-        blurDataURL={feature.icon}
-      />
-    </div>
-    <h5 className="text-gray-100">{feature.title}</h5>
-    <span className="light text-gray-300">{feature.description}</span>
-  </article>
+  <GlareHover
+    glareColor="#ffffff"
+    glareOpacity={0.3}
+    glareAngle={-40}
+    glareSize={400}
+    transitionDuration={900}
+    playOnce={true}
+    className="group h-full transition-transform duration-300 hover:-translate-y-2"
+  >
+    <article className="flex h-full flex-col gap-4 rounded-md border border-gray-500 p-6 lg:p-10">
+      <div className="relative mb-2 h-16 w-16 overflow-hidden rounded-full border border-gray-500 p-5 transition-transform duration-500 ease-in-out group-hover:rotate-y-180 lg:h-20 lg:w-20">
+        <Image
+          src={feature.icon}
+          alt={feature.title ?? `service-offering-${index}`}
+          fill
+          className="object-contain p-5"
+          sizes="64px"
+          quality={80}
+          loading="lazy"
+          placeholder="blur"
+          blurDataURL={feature.icon}
+        />
+      </div>
+      <h5 className="text-gray-100">{feature.title}</h5>
+      <span className="text-gray-300">{feature.description}</span>
+    </article>
+  </GlareHover>
 ));
 ServiceOfferingItem.displayName = 'ServiceOfferingItem';
 
@@ -129,7 +140,7 @@ const TechnologyItem = memo<{
       </div>
     </div>
     <h5 className="text-gray-100">{tech.title}</h5>
-    <span className="light text-gray-300">{tech.description}</span>
+    <span className="text-gray-300">{tech.description}</span>
   </article>
 ));
 TechnologyItem.displayName = 'TechnologyItem';
@@ -138,7 +149,7 @@ const TabButton = memo<{ isActive: boolean; onClick: () => void; label: string }
   ({ isActive, onClick, label }) => (
     <button
       type="button"
-      className={`flex-shrink-0 px-4 py-3 whitespace-nowrap font-medium transition-colors duration-200 ${
+      className={`flex-shrink-0 px-4 py-3 font-medium whitespace-nowrap transition-colors duration-200 ${
         isActive
           ? 'border-b-2 border-blue-600 text-white'
           : 'border-b-2 border-transparent text-gray-500 hover:text-gray-200'
@@ -244,16 +255,13 @@ const ServicePage: React.FC = () => {
   if (!service) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] py-16 text-white">
-        {/* Robot SVG - Optimized with proper sizing */}
         <div className="mb-10 w-full max-w-[120px]">
           <RobotSVG />
         </div>
-
-        {/* Content Container */}
         <div className="mx-auto flex max-w-2xl flex-col text-center">
           <h1 className="mb-4">Service Not Found</h1>
 
-          <span className="light mb-10">
+          <span className="mb-10">
             Sorry, we couldn’t locate the service you’re looking for. Please check the URL or
             navigate back to our services menu to explore what we offer.
           </span>
@@ -293,7 +301,7 @@ const ServicePage: React.FC = () => {
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center">
         <div className="container flex w-full flex-row items-center py-4 lg:pt-6">
-          <p className="light text-gray-500">
+          <p className="text-gray-500">
             <Link href="/" className="transition-colors hover:underline">
               <span>Home</span>
             </Link>
@@ -307,12 +315,10 @@ const ServicePage: React.FC = () => {
       <section className="flex items-center">
         <div className="container flex flex-col items-center justify-between gap-10 bg-white py-10 lg:flex-row lg:gap-16 lg:pb-[100px]">
           <div className="flex flex-col items-start justify-start text-left lg:w-4/5">
-            {hero.subtitle && <h3 className="light mb-4 text-gray-900">{hero.subtitle}</h3>}
-            {hero.description && (
-              <span className="light mb-4 text-gray-600">{hero.description}</span>
-            )}
+            {hero.subtitle && <h3 className="mb-4 text-gray-900">{hero.subtitle}</h3>}
+            {hero.description && <span className="mb-4 text-gray-700">{hero.description}</span>}
             {hero.descriptionsub && (
-              <span className="light mb-10 text-gray-600">{hero.descriptionsub}</span>
+              <span className="mb-10 text-gray-700">{hero.descriptionsub}</span>
             )}
             <Button href="/contact" size="lg">
               Lets Talk
@@ -333,7 +339,7 @@ const ServicePage: React.FC = () => {
               </h1>
             )}
             {servicesoffering.description && (
-              <h6 className="light mb-10 max-w-xl text-gray-300 lg:mb-20 lg:max-w-3xl">
+              <h6 className="mb-10 max-w-xl text-gray-300 lg:mb-20 lg:max-w-3xl">
                 {servicesoffering.description}
               </h6>
             )}
@@ -361,7 +367,7 @@ const ServicePage: React.FC = () => {
                 </div>
               </>
             ) : (
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid h-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {servicesoffering.items?.map((feature, idx) => (
                   <ServiceOfferingItem key={`service-item-${idx}`} feature={feature} index={idx} />
                 ))}
@@ -377,7 +383,7 @@ const ServicePage: React.FC = () => {
           <div className="container">
             {features.title && <h1 className="mb-4 text-gray-900"> {features.title}</h1>}
             {features.description && (
-              <h6 className="light mb-10 max-w-xl text-gray-600 lg:mb-20 lg:max-w-3xl">
+              <h6 className="mb-10 max-w-xl text-gray-700 lg:mb-20 lg:max-w-3xl">
                 {features.description}
               </h6>
             )}
@@ -387,7 +393,7 @@ const ServicePage: React.FC = () => {
                 modules={[Autoplay, Pagination]}
                 spaceBetween={24}
                 slidesPerView={1}
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
+                autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
                 pagination={{ clickable: true }}
                 breakpoints={{
                   768: { slidesPerView: 2, spaceBetween: 24 },
@@ -412,10 +418,10 @@ const ServicePage: React.FC = () => {
           <div className="container">
             {technologies.title && (
               // <h1 className="light mb-4 text-gray-100">{technologies.title}</h1>
-              <h1 className="light mb-4 text-gray-100">Future-Ready Tech Stack</h1>
+              <h1 className="mb-4 text-gray-100">Future-Ready Tech Stack</h1>
             )}
             {technologies.description && (
-              <h6 className="light mb-10 max-w-xl text-gray-300 lg:mb-20 lg:max-w-3xl">
+              <h6 className="mb-10 max-w-xl text-gray-300 lg:mb-20 lg:max-w-3xl">
                 {technologies.description}
               </h6>
             )}
@@ -445,9 +451,9 @@ const ServicePage: React.FC = () => {
         <section className="container flex flex-col items-center justify-center py-16 text-center lg:pt-[100px] lg:pb-[110px]">
           <h2 className="medium mb-8 max-w-xl text-gray-900 lg:max-w-3xl">{whyChooseUs.title}</h2>
           {whyChooseUs.description && (
-            <span className="light mb-12 max-w-xl text-gray-600 lg:max-w-4xl">
+            <h6 className="light mb-12 max-w-xl text-gray-700 lg:max-w-4xl">
               {whyChooseUs.description}
-            </span>
+            </h6>
           )}
           {cta?.link && cta?.text && (
             <Button href={cta.link} size="lg" arrow={false}>

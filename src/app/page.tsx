@@ -18,9 +18,9 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <HomeSubHero />
       <HomeTechstack />
       <HomeSwiper />
+      <HomeSubHero />
       <HomeServices />
     </>
   );
