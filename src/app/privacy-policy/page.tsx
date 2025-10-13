@@ -287,7 +287,7 @@ const Page: React.FC = () => {
             <ul className="ml-6 list-disc space-y-1">
               <li>
                 <p>
-                  All content, software, and materials on UNILAW Technologies platforms are owned by
+                  All content, software, and materials on UNILAW Global Private LTD platforms are owned by
                   us or our partners.
                 </p>
               </li>
