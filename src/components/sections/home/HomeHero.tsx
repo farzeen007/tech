@@ -10,16 +10,16 @@ import Image from 'next/image';
 
 const slides = [
   {
-    title1: 'Driving Digital',
-    title2: 'Transformation',
-    desc: 'Our team specializes in creating custom solutions that streamline your business processes and enhance user experience.',
-    img: '/images/home/home-2.4.avif',
-  },
-  {
     title1: 'Pioneering The Future',
     title2: 'with Technology',
     desc: 'From scalable enterprise systems to intuitive mobile applications, we build technology that makes a difference.',
     img: '/images/home/home-1.avif',
+  },
+  {
+    title1: 'Driving Digital',
+    title2: 'Transformation',
+    desc: 'Our team specializes in creating custom solutions that streamline your business processes and enhance user experience.',
+    img: '/images/home/home-2.4.avif',
   },
   {
     title1: 'Empowering Innovation,',

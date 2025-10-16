@@ -6,43 +6,45 @@ import Button from '@/components/common/Button';
 
 interface Value {
   title: string;
+  image: string;
   description: string;
 }
 
 const valuesData: Value[] = [
   {
     title: 'Collaboration',
+    image: '/images/cards/colcul.avif',
     description:
       'We believe in the power of teamwork and work closely with our clients to achieve their goals.',
   },
   {
     title: 'Excellence',
+    image: '/images/cards/Excellence.avif',
     description:
       "We are committed to delivering high-quality solutions that exceed our clients' expectations.",
   },
   {
     title: 'Integrity',
+    image: '/images/cards/growth.avif',
     description:
       'We conduct our business with honesty and transparency, building trust with our clients and partners.',
   },
   {
     title: 'Innovation',
+    image: '/images/cards/impct.avif',
     description:
       'We embrace change and continuously seek new ways to improve our services and solutions.',
   },
 ];
 
 // Memoized Card to prevent unnecessary re-renders
-const ValueCard = memo(function ValueCard({ title, description }: Value) {
+const ValueCard = memo(function ValueCard({ title, image, description }: Value) {
   return (
-    <article
-      className="transition-transform duration-300 hover:-translate-y-2"
-      aria-labelledby={`value-${title}`}
-    >
-      <div className="relative aspect-[4/3] h-[100px] w-full overflow-hidden">
+    <article className="group bg-white" aria-labelledby={`value-${title}`}>
+      <div className="relative aspect-[4/3] h-[200px] w-full overflow-hidden lg:h-[400px]">
         <div className="absolute z-10 h-full w-full bg-black/10" />
         <Image
-          src={'/images/cards/about-value.avif'}
+          src={image}
           alt={title}
           fill
           priority={title === 'Collaboration'} // critical LCP image
@@ -51,8 +53,8 @@ const ValueCard = memo(function ValueCard({ title, description }: Value) {
           blurDataURL={'/images/cards/about-value.avif'}
         />
       </div>
-      <div className="py-6">
-        <h5 id={`value-${title}`} className="medium mb-4 text-gray-900">
+      <div className="relative z-20 bg-white p-6 transition-transform duration-300 group-hover:-translate-y-15">
+        <h5 id={`value-${title}`} className="mb-4 font-semibold text-gray-900">
           {title}
         </h5>
         <span className="text-gray-700">{description}</span>
@@ -79,7 +81,7 @@ export default function AboutValues() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 gap-x-30 gap-y-10 md:grid-cols-2 lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-2 lg:grid-cols-4">
             {memoizedValues.map((value) => (
               <ValueCard key={value.title} {...value} />
             ))}

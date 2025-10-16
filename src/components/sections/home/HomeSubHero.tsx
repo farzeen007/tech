@@ -35,7 +35,7 @@ export default function HomeSubHero() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid gap-10 md:grid-cols-3 md:gap-10 lg:gap-20">
+        <div className="grid gap-20 md:grid-cols-3 md:gap-10 lg:gap-20">
           {features.map((feature, index) => {
             return (
               <div key={index} className="group flex flex-col">
@@ -52,7 +52,7 @@ export default function HomeSubHero() {
                   </div>
                 </div>
                 <h4 className="mb-4">{feature.title}</h4>
-                <span className=" text-gray-430 mb-6">{feature.description}</span>
+                <span className=" text-gray-430 mb-4 lg:mb-6">{feature.description}</span>
                 <Link
                   href="/contact"
                   className="inline-flex items-center font-medium text-white transition-colors hover:text-blue-600"

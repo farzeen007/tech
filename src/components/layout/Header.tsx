@@ -121,8 +121,8 @@ const MegaMenu = memo(
         onMouseLeave={onMouseLeave}
       >
         {SERVICE_ITEMS.map((category) => (
-          <div key={category.category}>
-            <p className="mb-5 font-semibold text-gray-400 uppercase">{category.category}</p>
+          <div key={category.category} className="flex flex-col gap-6">
+            <span className="font-semibold text-gray-600 uppercase">{category.category}</span>
             <div className="flex flex-col gap-4">
               {category.services.map((service) => (
                 <Link
@@ -326,7 +326,7 @@ export default function Header() {
             />
 
             {/* Contact */}
-            <li className="group ps-3">
+            <li className="group ms-3">
               <Link
                 href="/contact"
                 className={`flex items-center gap-2 rounded border px-4 py-2 transition-all duration-300 ${contactBorderColor} ${contactTextColor} ${contactHover}`}
@@ -387,15 +387,9 @@ export default function Header() {
         <div className="flex h-full flex-col justify-start overflow-y-auto">
           {/* Menu Items */}
           <div className="flex flex-col gap-4 px-6 pt-24 pb-10">
-            <Link href="/" onClick={closeMobileMenu} className="py-3">
+            {/* <Link href="/" onClick={closeMobileMenu} className="py-3">
               <h3 className="uppercase">Home</h3>
-            </Link>
-
-            {NAV_ITEMS.map((item) => (
-              <Link key={item} href={`/${item}`} onClick={closeMobileMenu} className="py-3">
-                <h3 className="uppercase">{item.charAt(0).toUpperCase() + item.slice(1)}</h3>
-              </Link>
-            ))}
+            </Link> */}
 
             {/* Services Dropdown */}
             <div>
@@ -409,7 +403,7 @@ export default function Header() {
                     mobileServicesOpen ? 'rotate-180' : ''
                   }`}
                 >
-                  ▾
+                  <h4>▾</h4>
                 </span>
               </button>
 
@@ -428,9 +422,9 @@ export default function Header() {
                           key={service.href}
                           href={service.href}
                           onClick={closeMobileMenu}
-                          className="block py-2 pl-2 text-gray-400 transition-colors hover:text-white light cursor-pointer"
+                          className="light block cursor-pointer py-2 pl-2 text-gray-400 transition-colors hover:text-white"
                         >
-                          <h6 > {service.label}</h6>
+                          <h6> {service.label}</h6>
                         </Link>
                       ))}
                     </div>
@@ -438,6 +432,12 @@ export default function Header() {
                 </div>
               </div>
             </div>
+
+            {NAV_ITEMS.map((item) => (
+              <Link key={item} href={`/${item}`} onClick={closeMobileMenu} className="py-3">
+                <h3 className="uppercase">{item.charAt(0).toUpperCase() + item.slice(1)}</h3>
+              </Link>
+            ))}
           </div>
 
           {/* Contact CTA at bottom */}

@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { BlogPost } from '@/types/types';
 import Link from 'next/link';
 
-const ArrowUpRightIcon = memo(({ className = '' }: { className?: string }) => (
+export const ArrowUpRightIcon = memo(({ className = '' }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -64,8 +64,8 @@ const BlogPostCard = memo(({ post, isFirst = false, onLoad }: BlogPostCardProps)
 
         {/* Post Text Content */}
         <div className="px-1">
-          <h5 className="my-2 break-words text-gray-900 decoration-2 underline-offset-2 group-hover:underline">
-            {post.title}
+          <h5 className="my-2 break-words font-semibold text-gray-900 decoration-2 underline-offset-2 group-hover:underline">
+            {post.title.slice(0,80)} ...
           </h5>
 
           <div className="mt-4 flex items-center text-gray-900 transition-colors duration-300 group-hover:text-black">

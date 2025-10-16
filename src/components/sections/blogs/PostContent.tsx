@@ -1,12 +1,9 @@
 'use client';
 
 import React from 'react';
-// We only need moment if post.created_at is used and published_date is missing
 import moment from 'moment';
 import Link from 'next/link';
 import Image from 'next/image';
-
-// --- Interfaces (Moved from original file for clarity) ---
 
 interface Author {
   name?: string;
@@ -34,17 +31,11 @@ interface PostContentProps {
   similarPosts: SimilarPost[];
 }
 
-// --- Component ---
-
-// Note: Removed params and slug from props as data is passed directly.
 const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
-  // Data is guaranteed to exist by the parent Server Component.
-  
   const imageUrl = post.image
     ? `${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`
     : '/images/abstract-1.jpg';
 
-  // Pre-calculate date string
   const dateString = post?.published_date
     ? `On ${post.published_date}`
     : post?.created_at
@@ -63,26 +54,23 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
             <Image
               src={imageUrl}
               alt={post.title}
-              priority={true} 
+              priority={true}
               fill
-              className="mt-[75px] mb-4 h-full w-full object-cover"
+              className="mt-[70px] mb-4 h-full w-full object-cover"
               style={{ objectFit: 'cover' }}
               sizes="(max-width: 768px) 100vw, 100vw"
             />
-            <div className="absolute top-0 z-20 h-full w-full bg-gradient-to-r from-black/40 to-transparent"></div>
+            <div className="absolute top-0 z-20 h-full w-full bg-gradient-to-r from-black/50 via-black/50 to-transparent"></div>
             <div className="absolute top-0 z-30 flex h-full w-full items-end justify-center">
-              <div className="container grid grid-cols-4 pb-10">
+              <div className="container grid grid-cols-1 gap-10 pb-10 md:grid-cols-4 md:gap-0">
                 <h1 className="col-span-2 text-gray-100">{post.title}</h1>
-                <div className="col-span-1"></div>
-                <div className="col-span-1 flex items-end justify-end gap-3">
-                  <div className="flex h-12 w-12 min-w-10 items-center justify-center rounded-full bg-[#062968]  text-white border-2 border-white">
+                <div className="col-span-2 flex items-end justify-start gap-3 md:justify-end">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#062968] text-white md:h-12 md:w-12">
                     <h6>{post?.author?.name ? post.author.name[0] : 'U'}</h6>
                   </div>
                   <div className="flex flex-col">
-                    <span className=" text-gray-100">
-                      {post?.author?.name || 'UNILAW'}
-                    </span>
-                    <p className=" text-gray-100">{dateString}</p>
+                    <span className="text-gray-100">{post?.author?.name || 'UNILAW'}</span>
+                    <p className="text-gray-100">{dateString}</p>
                   </div>
                 </div>
               </div>
@@ -91,57 +79,55 @@ const PostContent: React.FC<PostContentProps> = ({ post, similarPosts }) => {
         </div>
 
         {/* Main Content */}
-        <div className="container  grid grid-cols-1 lg:grid-cols-5 lg:gap-30">
-          <div className="col-span-3 lg:pt-30">
-            <main className="px-4 py-8">
-              <span
-                dangerouslySetInnerHTML={{ __html: post?.content || '' }}
-                className="blog-contents"
-              />
-            </main>
+        <div className="container grid grid-cols-1 lg:grid-cols-5 lg:gap-30">
+          <div className="col-span-3 py-10">
+            <span
+              dangerouslySetInnerHTML={{ __html: post?.content || '' }}
+              className="blog-contents"
+            />
           </div>
 
           {/* Related Posts */}
-          <aside className="col-span-2  ml-0 flex w-full flex-col pt-12 pb-12 lg:ml-4 lg:pt-32 lg:pb-0">
-           <div className="sticky top-30">
-             <h2 className="pb-6 ">Related Posts</h2>
-            <div className="flex flex-col gap-2">
-              {similarPosts.length > 0 ? (
-                similarPosts.map((item: SimilarPost) => (
-                  <Link
-                    href={`/blogs/${item?.url_key}`}
-                    className="flex flex-row items-center gap-4 border-b py-4"
-                    key={item.url_key}
-                  >
-                    <div
-                      className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md bg-gray-200"
-                      style={{ aspectRatio: '1/1' }}
+          <aside className="col-span-2 ml-0 flex w-full flex-col pt-12 pb-12 lg:ml-4 lg:pt-32 lg:pb-0">
+            <div className="sticky top-30">
+              <h2 className="pb-6">Related Posts</h2>
+              <div className="flex flex-col gap-2">
+                {similarPosts.length > 0 ? (
+                  similarPosts.map((item: SimilarPost) => (
+                    <Link
+                      href={`/blogs/${item?.url_key}`}
+                      className="flex flex-row items-center gap-4 border-b py-4"
+                      key={item.url_key}
                     >
-                      <Image
-                        src={
-                          item.image
-                            ? `${process.env.NEXT_PUBLIC_API_BASE_URL}${item.image}`
-                            : 'https://dummyimage.com/100x100/858585/ffffff&text=No+Image'
-                        }
-                        alt={item.title}
-                        // lazy loading is appropriate for off-screen images
-                        loading="lazy"
-                        fill
-                        className="h-full w-full rounded-md object-cover"
-                        style={{ objectFit: 'cover' }}
-                        sizes="64px"
-                      />
-                    </div>
-                    <p className="w-3/5 font-semibold text-gray-900">{item.title}</p>
-                  </Link>
-                ))
-              ) : (
-                <div className="flex items-center justify-center py-4">
-                  <h2 className="text-xl font-semibold">No similar post found</h2>
-                </div>
-              )}
+                      <div
+                        className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md bg-gray-200"
+                        style={{ aspectRatio: '1/1' }}
+                      >
+                        <Image
+                          src={
+                            item.image
+                              ? `${process.env.NEXT_PUBLIC_API_BASE_URL}${item.image}`
+                              : 'https://dummyimage.com/100x100/858585/ffffff&text=No+Image'
+                          }
+                          alt={item.title}
+                          // lazy loading is appropriate for off-screen images
+                          loading="lazy"
+                          fill
+                          className="h-full w-full rounded-md object-cover"
+                          style={{ objectFit: 'cover' }}
+                          sizes="64px"
+                        />
+                      </div>
+                      <p className="w-3/5 font-semibold text-gray-900">{item.title}</p>
+                    </Link>
+                  ))
+                ) : (
+                  <div className="flex items-center justify-center py-4">
+                    <h2 className="text-xl font-semibold">No similar post found</h2>
+                  </div>
+                )}
+              </div>
             </div>
-           </div>
           </aside>
         </div>
       </div>

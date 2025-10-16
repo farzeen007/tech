@@ -1,6 +1,6 @@
-'use client';
 
 import Button from '@/components/common/Button';
+import { Metadata } from 'next';
 import Link from 'next/link';
 import { memo } from 'react';
 
@@ -142,6 +142,17 @@ export const RobotSVG = memo(() => (
 ));
 
 RobotSVG.displayName = 'RobotSVG';
+
+
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description:
+    'Stay updated with the latest insights, trends, and news in technology and IT solutions. Explore expert articles, tips, and industry updates from UNILAW Technologies.',
+  alternates: {
+    canonical: 'https://unilawtech.com/404',
+  },
+};
 
 export default function NotFound() {
   return (

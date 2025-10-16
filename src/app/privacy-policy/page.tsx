@@ -40,9 +40,9 @@ const Page: React.FC = () => {
           {/* Privacy Policy */}
           <section id="pp-effective-date" className="space-y-4">
             <h3 className="medium">Privacy Policy </h3>
-            <p>
+            {/* <p>
               <strong>Effective Date:</strong> 26-09-2025
-            </p>
+            </p> */}
             <p>
               This Privacy Policy outlines the privacy and data protection principles followed by
               UNILAW Global Private LTD and its affiliates regarding the collection, use, sharing,
