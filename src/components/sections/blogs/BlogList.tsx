@@ -161,7 +161,7 @@ export default function BlogList() {
 
         {!canLoadMore && displayedBlogs.length > 0 && (
           <div className="mt-8 text-center text-gray-700">
-            You've reached the end of our blog posts
+            You&apos;ve reached the end of our blog posts
           </div>
         )}
       </div>

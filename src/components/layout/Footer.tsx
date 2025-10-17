@@ -43,6 +43,7 @@ const companyLinks = [
   { href: '/career', label: 'Careers' },
   { href: '/blogs', label: 'Blogs' },
   { href: '/contact', label: 'Contact' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 const socialIcons = [

@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
       { source: '/:path*\\?ref=:ref', destination: '/:path*', permanent: true },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/robots.txt',
+        destination: '/api/robots',
+      },
+    ];
+  },
   experimental: {
     clientRouterFilter: false,
   },

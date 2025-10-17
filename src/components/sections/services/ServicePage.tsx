@@ -332,11 +332,7 @@ const ServicePage: React.FC = () => {
         <section className="bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] py-16 text-white bg-blend-overlay lg:pt-[100px] lg:pb-[110px]">
           <div className="container">
             {servicesoffering.title && (
-              <h1 className="mb-4 text-gray-100">
-                {servicesoffering.title}
-                <br />
-                Services We Offer
-              </h1>
+              <h1 className="mb-4 text-gray-100">{servicesoffering.title}</h1>
             )}
             {servicesoffering.description && (
               <h6 className="mb-10 max-w-xl text-gray-300 lg:mb-20 lg:max-w-3xl">

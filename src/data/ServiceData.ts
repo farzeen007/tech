@@ -11,7 +11,7 @@ export const servicedata = [
       image: '/images/banner/bannera1.avif',
     },
     servicesoffering: {
-      title: 'Data Center Management',
+      title: 'Data Center Management Services',
       description:
         'Data center managed services ensure secure, optimized, and future-ready infrastructure through end-to-end remote management.',
       items: [
@@ -194,7 +194,7 @@ export const servicedata = [
       image: '/images/banner/bannera2.avif',
     },
     servicesoffering: {
-      title: 'Cloud Services',
+      title: 'Cloud Services We Offer',
       description:
         'Our cloud solutions are designed to ensure your infrastructure remains secure, optimized, and always available.',
       items: [
@@ -399,7 +399,7 @@ export const servicedata = [
       image: '/images/banner/bannera13.avif',
     },
     servicesoffering: {
-      title: 'Cloud Migration Services',
+      title: 'Cloud Migration Services We Offer',
       description:
         'Our migration services ensure a smooth, secure, and cost-effective transition to the cloud.',
       items: [
@@ -589,11 +589,11 @@ export const servicedata = [
       subtitle: 'Expert Web Hosting Support Around the Clock',
       description: `Unilaw Technologies offers 24/7 remote web hosting support to keep your websites and applications fast, secure, and consistently available. Our expert team ensures optimal performance, proactive monitoring, and rapid issue resolution—so your business stays online without interruption. We specialize in web hosting services for small business and enterprise level customers, delivering scalable solutions that grow with your needs.`,
       descriptionsub: `Whether you're launching a startup, managing multiple websites, or operating a large web hosting company, our team is equipped to handle your support operations seamlessly. As a trusted web hosting support partner, we deliver technical excellence and cost-effective solutions, enabling your business to focus on growth while we take care of the backend complexities.`,
-      image: '/images/banner/bannera4.avif',
+      image: '/images/banner/bannera14.avif',
       heroimg: '/images/hero/webhosting.avif',
     },
     servicesoffering: {
-      title: 'Web Hosting Support',
+      title: 'Web Hosting Support Services',
       description:
         'Our hosting support helps you run reliable, high-performing websites with ease.',
       items: [
@@ -785,7 +785,7 @@ export const servicedata = [
       image: '/images/banner/bannera5.avif',
     },
     servicesoffering: {
-      title: ' The Dedicated',
+      title: ' The Dedicated Services We Offer',
       description: 'Our remote engineers become a natural extension of your IT team.',
       items: [
         {
@@ -890,7 +890,7 @@ export const servicedata = [
       image: '/images/banner/bannera6.avif',
     },
     servicesoffering: {
-      title: 'AI Product',
+      title: 'AI Product and Services We Offer',
       description: 'Intelligent Technologies Designed to Automate and Optimize Workflows',
       items: [
         {
@@ -1091,13 +1091,13 @@ export const servicedata = [
     hero: {
       title: 'ERP Solutions',
       subtitle: 'Custom ERP Solutions to Streamline Your Operations',
-      description: `At UNILAW Technologies, we understand that every organization operates with distinct goals, processes, and challenges. To help you stay ahead in a competitive market, we deliver end-to-end SAP ERP and Odoo solutions designed to streamline operations, automate critical workflows, and provide actionable insights.`,
+      description: `At UNILAW Technologies, we understand that every organization operates with distinct goals, processes, and challenges. To help you stay ahead in a competitive market, We deliver end-to-end SAP, Oracle, and Odoo ERP solutions that streamline operations, automate critical workflows, and deliver actionable insights for smarter business decisions.`,
       descriptionsub: ` Our team works closely with you to craft ERP platforms that integrate seamlessly with your ecosystem—empowering smarter decision-making, better resource management, and sustainable growth. Whether you are a small business or a large enterprise, our ERP solutions are tailored to meet your unique needs, ensuring maximum ROI and long-term success. From initial consultation to deployment and ongoing support, we are committed to helping you leverage the full potential of ERP technology to transform your operations and achieve your strategic objectives.`,
       image: '/images/banner/bannera7.avif',
     },
     servicesoffering: {
-      title: 'ERP Solution',
-      description: 'Optimize Operations and Insights with Expert SAP Solutions',
+      title: 'ERP Services ',
+      description: 'Optimize Operations and Insights with Expert ERP Solutions',
       tabs: [
         {
           tabName: 'SAP ERP Services',
@@ -1330,7 +1330,7 @@ export const servicedata = [
               title: 'Oracle Database',
               description:
                 'Enterprise-grade relational database providing high availability, advanced analytics, secure transaction management, and seamless integration with ERP systems for scalable, mission-critical enterprise operations.',
-              icon: '/icons/techstack/oracle.svg',
+              icon: '/icons/techstack/Oracle.svg',
             },
             {
               title: 'Microsoft SQL Server',
@@ -1369,7 +1369,7 @@ export const servicedata = [
       image: '/images/banner/bannera8.avif',
     },
     servicesoffering: {
-      title: 'E-Commerce Development',
+      title: 'E-Commerce Development Services',
       description: 'Build Smart, Scalable, and Personalized Online Shopping Experiences',
       items: [
         {
@@ -1444,6 +1444,18 @@ export const servicedata = [
         {
           name: 'Frontend',
           items: [
+             {
+              title: 'Magento',
+              description:
+                'Magento is a powerful, flexible eCommerce platform supporting complex product catalogs, AI-driven features like dynamic pricing, customizable storefronts, and scalable architecture for enterprise-level online retail solutions.',
+              icon: '/icons/techstack/Magneto.svg',
+            },
+            {
+              title: 'Shopify',
+              description:
+                'Shopify is a user-friendly eCommerce platform enabling rapid store deployment, plug-and-play integrations, responsive storefronts, secure payments, and seamless management of products, orders, and customer experiences.',
+              icon: '/icons/techstack/shopify.svg',
+            },
             {
               title: 'React.js',
               description:
@@ -1468,18 +1480,7 @@ export const servicedata = [
                 'Cross-platform mobile framework for smooth, responsive apps on iOS and Android. Enables AI-driven product feeds, push notifications, in-app analytics, and enhanced mobile customer engagement.',
               icon: '/icons/techstack/Flutter.svg',
             },
-            {
-              title: 'Magento',
-              description:
-                'Magento is a powerful, flexible eCommerce platform supporting complex product catalogs, AI-driven features like dynamic pricing, customizable storefronts, and scalable architecture for enterprise-level online retail solutions.',
-              icon: '/icons/techstack/Magneto.svg',
-            },
-            {
-              title: 'Shopify',
-              description:
-                'Shopify is a user-friendly eCommerce platform enabling rapid store deployment, plug-and-play integrations, responsive storefronts, secure payments, and seamless management of products, orders, and customer experiences.',
-              icon: '/icons/techstack/shopify.svg',
-            },
+           
           ],
         },
         {
@@ -1564,7 +1565,7 @@ export const servicedata = [
       image: '/images/banner/bannera9.avif',
     },
     servicesoffering: {
-      title: 'Mobile App Development',
+      title: 'Mobile App Development Services',
       description: 'Deliver seamless, smart, and engaging mobile app experiences efficiently.',
       items: [
         {
@@ -1750,7 +1751,7 @@ export const servicedata = [
       image: '/images/banner/bannera10.avif',
     },
     servicesoffering: {
-      title: 'Web Design And Development',
+      title: 'Web Design And Development Services',
       description: 'Transforming Ideas into High-Performance, User-Friendly Websites',
       items: [
         {
@@ -1945,7 +1946,7 @@ export const servicedata = [
   {
     id: 'support-and-maintenance',
     hero: {
-      title: 'Support & Maintenance Services',
+      title: 'Support & Maintenance',
       subtitle: 'Ensuring seamless software performance with expert support.',
       description: `At Unilaw Technologies, we understand that reliable, high-performing software is the backbone of your e-commerce platforms and software engineering operations. Downtime, errors, or inefficiencies can impact customer satisfaction, operational workflows, and overall business growth. `,
       descriptionsub: `That’s why our team is dedicated to ensuring your systems run seamlessly, providing proactive monitoring, maintenance, and expert support. By keeping your software stable, secure, and optimized, we enable you to focus on what matters most—scaling your business, enhancing user experiences, and achieving your strategic objectives with confidence and peace of mind.`,

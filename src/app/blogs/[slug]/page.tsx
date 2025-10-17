@@ -36,12 +36,7 @@ export async function generateMetadata({
       type: 'article',
       images: post.image ? [{ url: post.image, width: 1200, height: 630 }] : undefined,
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt || post.summary,
-      images: post.image ? [post.image] : undefined,
-    },
+
     alternates: {
       canonical: `/blog/${slug}`,
     },
@@ -55,6 +50,8 @@ export default async function PostPage({ params }: { params: Promise<PostPagePro
 
   const postsData = await getBlogPost(slug);
   const similarPostsData = await getSimilarPosts(slug);
+
+  console.log(postsData, 'posteyyyyyyyyy');
 
   if (!slug || !postsData?.length)
     return (

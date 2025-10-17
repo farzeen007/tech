@@ -31,9 +31,8 @@ export const getFeaturedBlog = async () => {
 
     const responseData = await response.json();
 
-    console.log('✅ Raw Featured Response:', responseData);
 
-    let featured =
+    const featured =
       Array.isArray(responseData) && responseData.length > 0
         ? responseData[0]
         : responseData?.data?.[0] || responseData?.data || responseData;
