@@ -1,6 +1,413 @@
-// /app/lib/cloudMigrationData.ts
-
 export const servicedata = [
+  {
+    id: 'healthcare-ai-systems',
+    hero: {
+      title: 'Healthcare AI Systems',
+      subtitle: 'Revolutionizing Healthcare with Agentic AI Automation',
+      description: `In today's rapidly evolving healthcare landscape, Agentic AI marks the next frontier in intelligent automation. Unlike traditional rule-based systems, it deploys autonomous agents that proactively analyze patient data, clinical contexts, and real-time evidence. These agents support informed decision-making, automate complex workflows, and drive better clinical outcomes.`,
+      descriptionsub: `At UNILAW Technologies, our solutions empower clinicians and administrators to shift from reactive to predictive, personalized, and efficient care delivery. By significantly reducing clinician burnout, minimizing errors, and enhancing patient experiences—all while maintaining full regulatory compliance and robust data security—we help healthcare organizations achieve smarter, more sustainable results. Our approach ensures technology serves human care, not replaces it.`,
+      image: '/images/banner/bannera1.avif',
+    },
+    servicesoffering: {
+      title: 'Healthcare AI Systems Services',
+      description:
+        'Discover our specialized suite of AI-driven healthcare services, designed to integrate seamlessly into your clinical and operational environments.',
+      items: [
+        {
+          title: 'Agentic AI Care Intelligence',
+          description:
+            'AI agents deeply analyze patient data, clinical context, and evidence-based guidelines to support confident, data-driven decisions. They deliver personalized treatment suggestions, outcome predictions, and concise, actionable summaries of complex information for rapid clinical review.',
+          icon: '/icons/services/monitor.png',
+        },
+        {
+          title: 'Intelligent Care Automation',
+          description:
+            'Automate routine tasks like scheduling, reminders, patient engagement, and scenario-based care path comparisons. This reduces manual work, minimizes errors, accelerates operations, and allows care teams to prioritize high-value patient interactions and better outcomes.',
+          icon: '/icons/services/servers.png',
+        },
+        {
+          title: 'Intelligent Clinical Documentation',
+          description:
+            'Capture, structure, and summarize patient interactions automatically using AI. Generate accurate, structured reports and integrate directly with EMR/EHR systems to ensure consistency, compliance, and significant reductions in documentation time and effort.',
+          icon: '/icons/services/report.png',
+        },
+        {
+          title: 'GenAI Platform Integration',
+          description:
+            'Embed generative AI assistants, smart dashboards, and real-time insights into your clinical applications. Use secure APIs to integrate models, orchestrate multiple AI services, and create connected workflows that enhance usability, engagement, and informed decision-making across systems.',
+          icon: '/icons/services/ai.png',
+        },
+      ],
+    },
+    features: {
+      title: 'Key Features',
+      description:
+        'Our Agentic AI solutions combine cutting-edge technology with healthcare expertise to deliver transformative benefits across clinical and operational domains.',
+      items: [
+        {
+          title: 'Autonomous Agentic Processing ',
+          description:
+            'AI agents independently reason, plan, and execute actions on complex healthcare data, delivering real-time, context-aware support to clinicians for faster and more accurate decision-making.',
+          icon: '/images/feature/datacenter1.avif',
+        },
+        {
+          title: 'Predictive Personalization & Insights ',
+          description:
+            'Advanced models forecast patient outcomes, recommend personalized treatment plans, and offer scenario-based comparisons, empowering proactive, patient-centered care decisions with higher precision and confidence.',
+          icon: '/images/feature/datacenter2.avif',
+        },
+        {
+          title: 'End-to-End Automation ',
+          description:
+            'Fully automates scheduling, patient reminders, clinical documentation, and administrative workflows, dramatically reducing manual effort, human errors, and operational delays while boosting overall efficiency.',
+          icon: '/images/feature/datacenter3.avif',
+        },
+        {
+          title: 'Seamless EMR/EHR Integration ',
+          description:
+            'Effortlessly connects with existing EMR/EHR systems through secure, standards-compliant APIs, ensuring smooth, uninterrupted data flow and minimal changes to current clinical workflows.',
+          icon: '/images/feature/datacenter4.avif',
+        },
+        {
+          title: 'Compliance & Ethical AI ',
+          description:
+            'Built with full HIPAA/GDPR compliance, bias detection and mitigation, detailed audit trails, and robust security protocols to guarantee safe, trustworthy, and ethically responsible AI deployment.',
+          icon: '/images/feature/datacenter5.avif',
+        },
+      ],
+    },
+    technologies: {
+      title: 'Healthcare AI Systems Stack',
+      description:
+        'We build robust, scalable, and secure healthcare AI solutions using a modern, enterprise-grade technology stack optimized for performance, interoperability, and future-proofing.',
+      banner: '/sidebanner/AI Development Services.jpg',
+      categories: [
+        {
+          name: 'Frontend',
+          items: [
+            {
+              title: 'React.js ',
+              description:
+                'React.js builds dynamic, component-based interfaces for real-time dashboards, interactive AI assistants, and responsive clinician portals, ensuring fast rendering, smooth user interactions, and excellent performance across devices. ',
+              icon: '/icons/techstack/nagios.svg',
+            },
+            {
+              title: 'Vue.js ',
+              description:
+                'Vue.js delivers lightweight, progressive frontends with reactive data binding, enabling intuitive visualizations, clinician-friendly tools, and seamless integration of real-time insights and interactive elements for healthcare workflows.',
+              icon: '/icons/techstack/zabbix.svg',
+            },
+            {
+              title: 'Next.js ',
+              description:
+                'Next.js provides server-side rendering, static generation, and fast-loading pages for SEO-optimized dashboards, AI interfaces, and clinician portals, improving performance, user experience, and scalability in healthcare applications.',
+              icon: '/icons/techstack/Prometheus.svg',
+            },
+          ],
+        },
+        {
+          name: 'Backend',
+          items: [
+            {
+              title: 'Python (FastAPI, Flask, Django) ',
+              description:
+                'Python frameworks like FastAPI, Flask, and Django power high-performance APIs, scalable server logic, secure endpoints, and rapid development for agentic AI workflows, automation orchestration, and healthcare data processing.',
+              icon: '/icons/techstack/vmware.png',
+            },
+            {
+              title: 'Node.js ',
+              description:
+                'Node.js handles asynchronous, event-driven backend operations, enabling real-time features, efficient API routing, and seamless integration with Python services for responsive, high-throughput healthcare AI applications.',
+              icon: '/icons/techstack/hyperv.png',
+            },
+            {
+              title: 'TensorFlow ',
+              description:
+                'TensorFlow supports deep learning models for predictive analytics, image recognition in diagnostics, and complex pattern detection in patient data, delivering robust, production-ready AI capabilities for healthcare insights.',
+              icon: '/icons/techstack/kvm.png',
+            },
+            {
+              title: 'PyTorch',
+              description:
+                'PyTorch enables flexible, dynamic neural network development for research-grade models, real-time inference, and custom agentic behaviors in clinical prediction, generative tasks, and adaptive healthcare automation.',
+              icon: '/icons/techstack/kvm.png',
+            },
+            {
+              title: 'Hugging Face Transformers',
+              description:
+                'Hugging Face Transformers provide pre-trained NLP models for clinical summarization, medical text understanding, report generation, and conversational AI, accelerating intelligent documentation and care intelligence features.',
+              icon: '/icons/techstack/kvm.png',
+            },
+            {
+              title: 'LangChain',
+              description:
+                'LangChain orchestrates multi-step AI agents, chains generative models with tools, and manages context-aware workflows for autonomous reasoning, decision support, and integrated healthcare process automation.',
+              icon: '/icons/techstack/kvm.png',
+            },
+            {
+              title: 'SpaCy ',
+              description:
+                'SpaCy offers fast, production-ready NLP pipelines for entity recognition, medical term extraction, clinical note processing, and structured data extraction from unstructured healthcare records.',
+              icon: '/icons/techstack/kvm.png',
+            },
+            {
+              title: 'Scikit-learn',
+              description:
+                'Scikit-learn delivers efficient machine learning algorithms for classification, regression, clustering, and predictive modeling on structured clinical data, supporting outcome forecasting and risk assessment in care intelligence.',
+              icon: '/icons/techstack/kvm.png',
+            },
+          ],
+        },
+        {
+          name: 'Database',
+          items: [
+            {
+              title: 'PostgreSQL ',
+              description:
+                'PostgreSQL manages structured clinical and operational data with ACID compliance, advanced indexing, and robust querying, ensuring reliable storage, fast retrieval, and strong data integrity for healthcare applications.',
+              icon: '/icons/techstack/Veeam.svg',
+            },
+            {
+              title: 'MySQL',
+              description:
+                'MySQL provides scalable, high-performance relational storage for transactional data like schedules, patient records, and administrative logs, with excellent support for joins and reporting in healthcare systems.',
+              icon: '/icons/techstack/Acronis.svg',
+            },
+            {
+              title: 'MongoDB',
+              description:
+                'MongoDB handles flexible, schema-less storage of unstructured clinical notes, documents, images, and varied patient data, enabling rapid iteration and scalability for diverse healthcare information types.',
+              icon: '/icons/techstack/Idera.svg',
+            },
+            {
+              title: 'Redis',
+              description:
+                'Redis serves as an ultra-fast in-memory cache for real-time insights, session data, patient reminders, and engagement tracking, dramatically improving response times and user experience in live workflows.',
+              icon: '/icons/techstack/Idera.svg',
+            },
+          ],
+        },
+      ],
+    },
+
+    whyChooseUs: {
+      title: 'Why choose Unilaw as your Data Center Management company?',
+      description:
+        'At UNILAW Technologies, we stand out as your trusted partner in healthcare AI by delivering tailored, results-driven solutions that go beyond technology to create real impact. With over a decade of expertise in AI, automation, and custom software, we combine deep domain knowledge with ethical, compliant practices to help healthcare providers reduce clinician workload, boost patient adherence, enhance diagnostic accuracy, and achieve sustainable efficiency gains. Our end-to-end approach—from strategic consultation and secure integration to ongoing optimization and support—ensures your AI investments are future-ready and aligned with evolving regulations. Choose us to harness agentic AI that truly transforms care delivery and positions your organization for long-term success.',
+    },
+    cta: {
+      link: '/contact',
+      text: 'Connect With Us',
+    },
+  },
+  {
+    id: 'hospitality-ai-systems',
+    hero: {
+      title: 'Next-Gen Agentic AI for Hospitality',
+      subtitle: 'Maximize Guest Satisfaction and Operational Efficiency',
+      description: `Elevate your hotel, resort, or restaurant with agentic AI–powered solutions designed to enhance guest experiences and optimize operations. Our intelligent platforms deliver real-time insights, automated workflows, and seamless integrations across guest-facing and back-office systems. From reservations and front-desk operations to billing, inventory, and staff coordination, agentic AI works proactively within daily workflows to ensure consistent performance and operational efficiency. `,
+      descriptionsub: `Predictive analytics, real-time alerts, and autonomous task execution help identify issues early, minimize disruptions, and reduce operational costs. Personalized AI enhances every guest interaction through tailored recommendations, faster service responses, and improved engagement across digital and on-site touchpoints. Secure, scalable, and easy to deploy, our solutions support single properties as well as multi-location hospitality chains.By eliminating manual overhead and operational complexity, agentic AI enables hospitality teams to focus on service excellence, innovation, and delivering memorable guest experiences that drive sustainable growth. `,
+      image: '/images/banner/bannera1.avif',
+    },
+    servicesoffering: {
+      title: 'Hospitality Technology Services',
+      description:
+        'Our end-to-end solutions ensure secure, optimized, and guest-centric operations through proactive AI management.',
+      items: [
+        {
+          title: 'Intelligent POS & Order Orchestration ',
+          description:
+            'AI-powered POS and kitchen intelligence autonomously manages orders, billing, and inventory in real time across restaurants, bars, and retail outlets. Predictive demand sensing and automated routing reduce errors, accelerate service flow, and optimize table turnover by up to 60%, ensuring smooth, high-volume operations.',
+          icon: '/icons/services/monitor.png',
+        },
+        {
+          title: 'AI-Driven Loyalty & Guest Retention Engine',
+          description:
+            'An intelligent loyalty platform uses behavioral AI to analyze guest preferences, visit patterns, and spend history. Personalized rewards, offers, and campaigns are dynamically triggered through integrated CRM systems, increasing repeat visits by up to 25% and maximizing guest lifetime value.',
+          icon: '/icons/services/servers.png',
+        },
+        {
+          title: 'Unified Restaurant & Venue Operations Hub ',
+          description:
+            'Comprehensive system centralizes orders, staff scheduling, inventory tracking, and peak-hour management in one dashboard. Reduces food waste, maintains service consistency, minimizes delays, and enhances overall dining efficiency for busy venues.',
+          icon: '/icons/services/backup.png',
+        },
+        {
+          title: 'Intelligent Reservation & Availability Orchestration',
+          description:
+            'An AI-powered booking engine synchronizes real-time availability, payments, and multi-channel reservations with front-desk systems. Predictive no-show prevention, automated confirmations, and dynamic capacity optimization ensure seamless check-ins and improved guest coordination.',
+          icon: '/icons/services/security.png',
+        },
+        {
+          title: 'Real-Time Guest Insights & Experience Optimizer ',
+          description:
+            'Multi-channel feedback capture from arrival to departure, powered by analytics for instant insights and service tweaks. Enables rapid recovery actions, continuous quality improvements, stronger guest bonds, and elevated satisfaction scores.',
+          icon: '/icons/services/web-optimise.png',
+        },
+      ],
+    },
+    features: {
+      title: 'Key Features – Remote-First Approach',
+      description:
+        'With our agentic AI-first methodology, you gain enterprise-grade tools and practices for peak performance and guest delight.',
+      items: [
+        {
+          title: 'Autonomous AI Orchestration ',
+          description:
+            'Proactive planning and real-time execution across PMS, CRM, IoT, and booking systems. Agentic AI autonomously coordinates tasks, anticipates needs, and delivers seamless operations without manual intervention.',
+          icon: '/images/feature/datacenter1.avif',
+        },
+        {
+          title: 'Compliance-Driven Security',
+          description:
+            'Robust protection aligned with GDPR, PCI-DSS, and global hospitality standards. AI-powered monitoring, automated patching, and encrypted data flows safeguard guest information while ensuring audit-ready compliance at all times.',
+          icon: '/images/feature/datacenter2.avif',
+        },
+        {
+          title: 'Cost-Effective Scalability',
+          description:
+            'Remote AI management eliminates on-site staffing overhead while scaling effortlessly for single properties or global chains. Achieve enterprise-grade performance with reduced operational costs and flexible growth without added complexity.',
+          icon: '/images/feature/datacenter3.avif',
+        },
+        {
+          title: 'Personalized Guest Journeys',
+          description:
+            'Real-time AI adaptation creates tailored experiences based on preferences, behavior, and history. From dynamic recommendations to proactive service adjustments, it drives higher loyalty, satisfaction, and repeat bookings effortlessly.',
+          icon: '/images/feature/datacenter4.avif',
+        },
+        {
+          title: 'Predictive Analytics & Alerts',
+          description:
+            'Advanced AI forecasts issues and generates instant alerts before they disrupt operations or guest experience. Proactive dashboards enable preventive action, minimizing downtime, optimizing resources, and maintaining uninterrupted service excellence.',
+          icon: '/images/feature/datacenter5.avif',
+        },
+      ],
+    },
+    technologies: {
+      title: 'Our Agentic AI-Ready Tech Stack',
+      description:
+        'We leverage leading platforms and autonomous AI frameworks for maximum efficiency in hospitality.',
+      banner: '/sidebanner/AI Development Services.jpg',
+      categories: [
+        {
+          name: 'Frontend',
+          items: [
+            {
+              title: 'Next.js',
+              description:
+                'Full-stack React framework with server-side rendering, static generation, and edge functions. Delivers blazing-fast, SEO-optimized guest-facing apps, dynamic dashboards, and real-time AI updates for seamless hospitality experiences across devices.',
+              icon: '/icons/techstack/Next.js.svg',
+            },
+            {
+              title: 'React',
+              description:
+                'Component-based JavaScript library for building interactive UIs. Powers reusable components in guest portals, booking flows, admin panels, and AI-driven features, enabling efficient updates and rich, responsive hospitality interfaces.',
+              icon: '/icons/techstack/react.svg',
+            },
+            {
+              title: 'TypeScript',
+              description:
+                'Superset of JavaScript adding static typing for safer, scalable code. Enhances reliability in complex hospitality apps with type-checked guest data, AI integrations, and state logic—reducing bugs in real-time personalization and dashboards.',
+              icon: '/icons/techstack/typescript.svg',
+            },
+            {
+              title: 'Tailwind CSS',
+              description:
+                'Utility-first CSS framework for rapid, customizable styling. Enables responsive, branded designs for guest portals, admin panels, mobile check-in views, and consistent UI across devices while cutting development and maintenance time.',
+              icon: '/icons/techstack/tailwindcss.svg',
+            },
+          ],
+        },
+        {
+          name: 'Backend',
+          items: [
+            {
+              title: 'Node.js',
+              description:
+                'High-performance, event-driven JavaScript runtime ideal for real-time hospitality applications. Handles thousands of concurrent guest requests, WebSockets for live updates, and integrates seamlessly with AI agents and IoT devices.',
+              icon: '/icons/techstack/Node.js.svg',
+            },
+            {
+              title: 'Java',
+              description:
+                'Reliable, high-performance language for enterprise backend systems. Handles complex hospitality workloads like dynamic pricing engines, secure data management (GDPR/PCI-DSS), and multi-agent coordination with strong concurrency for uninterrupted operations and revenue forecasting.',
+              icon: '/icons/techstack/java.svg',
+            },
+            {
+              title: 'Python',
+              description:
+                'Leading language for AI and data science in hospitality. Powers predictive analytics, dynamic pricing models, demand forecasting, and natural language processing for guest communication with unmatched library ecosystem.',
+              icon: '/icons/techstack/python.svg',
+            },
+            {
+              title: 'LangChain / LangGraph',
+              description:
+                'Leading framework for developing agentic AI workflows. Enables multi-agent orchestration, memory, tool usage, and autonomous decision-making for guest journey automation, housekeeping coordination, and proactive service delivery.',
+              icon: '/icons/techstack/langchain.svg',
+            },
+            {
+              title: 'Transformers',
+              description:
+                'Hugging Face library for state-of-the-art NLP models. Drives natural language understanding in AI concierges, feedback analysis, dynamic itineraries, and proactive guest communication—enabling autonomous, context-aware responses across voice/text/email channels.',
+              icon: '/icons/techstack/huggingface.svg',
+            },
+            {
+              title: 'Pinecone',
+              description:
+                'Vector database for efficient similarity search. Stores and queries guest embeddings for hyper-personalized recommendations, journey orchestration, and real-time preference matching in agentic AI systems—accelerating upscale and satisfaction boosts.',
+              icon: '/icons/techstack/pinecone.png',
+            },
+            {
+              title: 'OpenAI API',
+              description:
+                'Cloud-based LLM access for generative AI capabilities. Powers autonomous agents in guest experience orchestration, instant service recovery from feedback, and natural-language revenue/promotion generation with high-quality, brand-aligned outputs.',
+              icon: '/icons/techstack/openai.svg',
+            },
+          ],
+        },
+        {
+          name: 'Database',
+          items: [
+            {
+              title: 'PostgreSQL (with pgvector extension)',
+              description:
+                'Robust, ACID-compliant relational database for core hospitality data like bookings, guest histories, revenue logs, and compliance audits. pgvector enables vector similarity search for AI-powered personalization, recommendations, and sentiment matching in guest journeys and feedback engines.',
+              icon: '/icons/techstack/PostgresSQL.svg',
+            },
+            {
+              title: 'MongoDB',
+              description:
+                'Flexible, document-oriented NoSQL database ideal for unstructured data such as chat logs, guest feedback, dynamic itineraries, and multi-channel communication histories. Supports fast reads/writes for real-time agentic AI orchestration and proactive operations in high-traffic hospitality environments.',
+              icon: '/icons/techstack/mongodb.svg',
+            },
+            {
+              title: 'MySQL',
+              description:
+                'Reliable relational database for transactional integrity in revenue/pricing data, inventory, and housekeeping schedules. Widely used in hospitality PMS integrations; offers high performance, replication, and easy scaling for secure, compliant storage of operational and financial metrics.',
+              icon: '/icons/techstack/mysql.svg',
+            },
+            {
+              title: 'Redis',
+              description:
+                'Ultra-fast in-memory key-value store for caching real-time session data, live occupancy, alerts, and queues. Accelerates agentic AI decisions in revenue optimization, predictive housekeeping, and instant guest personalization while reducing latency across distributed hospitality systems.',
+              icon: '/icons/techstack/redis.svg',
+            },
+          ],
+        },
+      ],
+    },
+
+    whyChooseUs: {
+      title: 'Why choose Unilaw as your Data Center Management company?',
+      description:
+        'We specialize in remote-first operations, allowing you to cut costs on physical staff while ensuring enterprise-grade management. Our team of certified engineers proactively prevents issues rather than reacting to them, giving your business uninterrupted performance.',
+    },
+    cta: {
+      link: '/contact',
+      text: 'Connect With Us',
+    },
+  },
+
   {
     id: 'datacenter-management',
     hero: {
@@ -1444,7 +1851,7 @@ export const servicedata = [
         {
           name: 'Frontend',
           items: [
-             {
+            {
               title: 'Magento',
               description:
                 'Magento is a powerful, flexible eCommerce platform supporting complex product catalogs, AI-driven features like dynamic pricing, customizable storefronts, and scalable architecture for enterprise-level online retail solutions.',
@@ -1480,7 +1887,6 @@ export const servicedata = [
                 'Cross-platform mobile framework for smooth, responsive apps on iOS and Android. Enables AI-driven product feeds, push notifications, in-app analytics, and enhanced mobile customer engagement.',
               icon: '/icons/techstack/Flutter.svg',
             },
-           
           ],
         },
         {
@@ -2014,7 +2420,8 @@ export const servicedata = [
     id: 'it-staff-augmentation',
     hero: {
       title: 'IT Staff Augmentation',
-      subtitle: 'Scale Your Software Development and Cloud Operations with Expert IT Talent Rapidly',
+      subtitle:
+        'Scale Your Software Development and Cloud Operations with Expert IT Talent Rapidly',
       description: `Unilaw Technologies provides flexible IT staff augmentation services to help your business scale quickly and efficiently. Our services enable you to expand your development and cloud operations capabilities without the overhead of full-time hiring. Whether you need skilled software developers or experienced DevOps engineers specializing in cloud environments, our vetted professionals integrate seamlessly with your existing teams.`,
       descriptionsub: `We deliver the right talent tailored to your project requirements, enabling faster deployment, enhanced productivity, and operational excellence. With Unilaw Technologies, businesses gain access to top-tier IT expertise on-demand, ensuring agility, cost-effectiveness, and continued innovation.`,
       image: '/images/banner/bannera3.avif',

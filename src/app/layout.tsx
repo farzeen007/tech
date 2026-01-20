@@ -5,7 +5,6 @@ import Footer from '@/components/layout/Footer';
 import LenisProvider from '@/providers/LenisProvider';
 import TopLoader from '@/components/common/TopLoader';
 import PrivacyDisclaimerBanner from '@/components/common/PrivacyDisclaimerBanner';
-// import ChatBot from '@/components/common/Chatbot';
 
 export const metadata: Metadata = {
   title: 'Create Next App',

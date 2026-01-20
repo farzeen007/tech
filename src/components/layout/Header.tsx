@@ -7,6 +7,23 @@ import { usePathname } from 'next/navigation';
 
 const SERVICE_ITEMS = [
   {
+    category: 'INDUSTRY AI SOLUTIONS',
+    services: [
+      {
+        icon: '/icons/home/ai-nav.png',
+        href: '/services/healthcare-ai-systems',
+        label: 'Healthcare AI Systems',
+        description: 'Agentic AI for smarter care workflows.',
+      },
+      {
+        icon: '/icons/home/ai-nav.png',
+        href: '/services/hospitality-ai-systems',
+        label: 'Hospitality AI Systems',
+        description: 'Agentic AI for smarter guest experiences.',
+      },
+    ],
+  },
+  {
     category: 'Server Management',
     services: [
       {
@@ -44,12 +61,12 @@ const SERVICE_ITEMS = [
   {
     category: 'Software Development',
     services: [
-      {
-        icon: '/icons/home/ai-nav.png',
-        href: '/services/ai-products-and-services',
-        label: 'AI Product & Services',
-        description: 'Intelligent automation solutions',
-      },
+      // {
+      //   icon: '/icons/home/ai-nav.png',
+      //   href: '/services/ai-products-and-services',
+      //   label: 'AI Product & Services',
+      //   description: 'Intelligent automation solutions',
+      // },
       {
         icon: '/icons/home/erp-nav.png',
         href: '/services/erp-solutions',
@@ -113,13 +130,19 @@ const MegaMenu = memo(
     onMouseEnter: () => void;
     onMouseLeave: () => void;
     onLinkClick: () => void;
-  }) => (
-    <div className="fixed top-[60px] left-1/2 z-50 flex w-full -translate-x-1/2 justify-center pt-4">
-      <div
-        className="grid w-[90vw] max-w-[1200px] grid-cols-1 gap-10 rounded-md border border-gray-100 bg-white p-8 shadow-md sm:grid-cols-2 lg:grid-cols-3 lg:px-20 lg:pb-20"
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-      >
+  }) => {
+    const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+      e.stopPropagation();
+    };
+
+    return (
+      <div className="fixed top-[60px] left-1/2 z-50 flex w-full -translate-x-1/2 justify-center pt-4">
+        <div
+          className="grid max-w-[85vw] max-h-[calc(100vh-120px)] grid-cols-1 gap-10 rounded-md border border-gray-100 bg-white p-8 shadow-md sm:grid-cols-2 overflow-y-auto lg:grid-cols-4 lg:px-20 lg:pb-20"
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          onWheel={handleWheel}
+        >
         {SERVICE_ITEMS.map((category) => (
           <div key={category.category} className="flex flex-col gap-6">
             <span className="font-semibold text-gray-600 uppercase">{category.category}</span>
@@ -152,7 +175,8 @@ const MegaMenu = memo(
         ))}
       </div>
     </div>
-  ),
+    );
+  },
 );
 MegaMenu.displayName = 'MegaMenu';
 
@@ -360,28 +384,24 @@ export default function Header() {
           aria-label="Toggle mobile menu"
         >
           <span
-            className={`block h-0.5 w-full ${
-              isTransparent ? 'bg-white' : 'bg-blue-950'
-            } transition-transform ${mobileOpen ? 'translate-y-2 rotate-45' : ''}`}
+            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
+              } transition-transform ${mobileOpen ? 'translate-y-2 rotate-45' : ''}`}
           />
           <span
-            className={`block h-0.5 w-full ${
-              isTransparent ? 'bg-white' : 'bg-blue-950'
-            } transition-opacity ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
+            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
+              } transition-opacity ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
           />
           <span
-            className={`block h-0.5 w-full ${
-              isTransparent ? 'bg-white' : 'bg-blue-950'
-            } transition-transform ${mobileOpen ? '-translate-y-2 -rotate-45' : ''}`}
+            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
+              } transition-transform ${mobileOpen ? '-translate-y-2 -rotate-45' : ''}`}
           />
         </button>
       </nav>
 
       {/* Mobile Menu */}
       <div
-        className={`fixed top-0 left-0 z-40 h-screen w-full transform bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] text-white transition-transform duration-500 ease-in-out md:hidden ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed top-0 left-0 z-40 h-screen w-full transform bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] text-white transition-transform duration-500 ease-in-out md:hidden ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Scrollable Menu Container */}
         <div className="flex h-full flex-col justify-start overflow-y-auto">
@@ -399,9 +419,8 @@ export default function Header() {
               >
                 <h3 className="uppercase">Services</h3>
                 <span
-                  className={`transition-transform duration-300 ${
-                    mobileServicesOpen ? 'rotate-180' : ''
-                  }`}
+                  className={`transition-transform duration-300 ${mobileServicesOpen ? 'rotate-180' : ''
+                    }`}
                 >
                   <h4>▾</h4>
                 </span>
@@ -409,9 +428,8 @@ export default function Header() {
 
               {/* Dropdown content */}
               <div
-                className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                  mobileServicesOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
-                }`}
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${mobileServicesOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                  }`}
               >
                 <div className="flex flex-col gap-2 py-3 pl-4">
                   {SERVICE_ITEMS.map((category) => (

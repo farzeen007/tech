@@ -80,12 +80,12 @@ const HomeSwiper = () => {
     <div className="flex w-full flex-col items-center justify-center bg-white py-10 lg:py-16">
       <section className="container px-4 md:px-6">
         {/* Heading */}
-        <h1 className="text-left text-gray-900">The all-in-one tech company</h1>
-        <h1 className="mt-1 text-left text-gray-900">you’ve been looking for</h1>
+        <h1 className="text-center text-gray-900">The all-in-one tech company</h1>
+        <h1 className="mt-1 text-center text-gray-900">you’ve been looking for</h1>
 
         {/* Tabs */}
-        <div className="relative mt-8 border-b border-gray-200">
-          <ul className="hide-scrollbar flex w-full touch-auto gap-4 overflow-x-auto scroll-smooth sm:gap-6 md:gap-8">
+        <div className="relative mt-15 border-b border-gray-200">
+          <ul className="hide-scrollbar flex justify-center w-full touch-auto gap-4 overflow-x-auto scroll-smooth sm:gap-6 md:gap-8">
             {services.map((service, index) => (
               <li key={service.href} className="flex-shrink-0">
                 <button

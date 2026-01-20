@@ -14,12 +14,26 @@ interface Service {
 
 const services: Service[] = [
   {
-    title: 'AI Product & Services',
+    title: 'Healthcare AI Systems',
     description:
-      'Transform your business with AI-powered software and chatbots designed to make your life easier.',
+      ' Agentic AI systems that automate clinical workflows, support smarter decisions, enhance care efficiency, compliance, and patient outcomes.',
     icon: '/icons/home/ai-nav.png',
     href: '/services/ai-development-services',
   },
+  {
+    title: 'Hospitality AI Systems',
+    description:
+      'Agentic AI powering intelligent guest experiences, proactive operations, seamless service automation, and scalable performance across properties.',
+    icon: '/icons/home/ai-nav.png',
+    href: '/services/ai-development-services',
+  },
+  // {
+  //   title: 'AI Product & Services',
+  //   description:
+  //     'Transform your business with AI-powered software and chatbots designed to make your life easier.',
+  //   icon: '/icons/home/ai-nav.png',
+  //   href: '/services/ai-development-services',
+  // },
   {
     title: 'ERP Solutions',
     description:

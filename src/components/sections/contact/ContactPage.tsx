@@ -6,6 +6,8 @@ import { useState, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import axios from 'axios';
 import dynamic from 'next/dynamic';
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css'; // required styles for react-phone-input-2
 
 // Lazy load Turnstile for performance (LCP friendly)
 const Turnstile = dynamic(() => import('react-turnstile'), { ssr: false });
@@ -34,11 +36,21 @@ export default function ContactPage() {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
     setError,
     clearErrors,
   } = useForm<FormValues>({
     mode: 'onBlur',
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      message: '',
+      agree: false,
+    },
   });
 
   const validateField = useCallback((name: string, value: string | boolean) => {
@@ -148,6 +160,7 @@ export default function ContactPage() {
                     {...register('firstName')}
                     placeholder="First Name"
                     className="w-full border-transparent bg-gray-100 px-5 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none"
+                    aria-invalid={!!errors.firstName}
                   />
                   {errors.firstName && (
                     <div className="mt-2 text-sm text-red-700">{errors.firstName.message}</div>
@@ -158,6 +171,7 @@ export default function ContactPage() {
                     {...register('lastName')}
                     placeholder="Last Name"
                     className="w-full border-transparent bg-gray-100 px-5 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none"
+                    aria-invalid={!!errors.lastName}
                   />
                   {errors.lastName && (
                     <div className="mt-2 text-sm text-red-700">{errors.lastName.message}</div>
@@ -168,11 +182,34 @@ export default function ContactPage() {
               {/* Phone + Email */}
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <input
-                    {...register('phone')}
-                    placeholder="Phone No"
-                    className="w-full border-transparent bg-gray-100 px-5 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none"
+                  <PhoneInput
+                    country={'us'}
+                    placeholder='+1 555 123 4567'
+                    inputStyle={{
+                      width: '100%',
+                      backgroundColor: '#f3f3f3',
+                      border: 'none',
+                      padding: '16px',
+                    }}
+                    containerStyle={{ width: '100%' }}
+                    value={watch('phone') ?? ''}
+                    onChange={(value: string) => {
+                      clearErrors('phone');
+                      setValue('phone', value, { shouldValidate: false, shouldDirty: true });
+                    }}
+                    onBlur={() => {
+                      const current = watch('phone') ?? '';
+                      const result = validateField('phone', current);
+                      if (result !== true) setError('phone', { type: 'manual', message: result });
+                    }}
+                    specialLabel=""
+                    inputProps={{
+                      name: 'phone',
+                      autoComplete: 'tel',
+                      'aria-label': 'Phone number',
+                    }}
                   />
+
                   {errors.phone && (
                     <div className="mt-2 text-sm text-red-700">{errors.phone.message}</div>
                   )}
@@ -182,6 +219,7 @@ export default function ContactPage() {
                     {...register('email')}
                     placeholder="Email"
                     className="w-full border-transparent bg-gray-100 px-5 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none"
+                    aria-invalid={!!errors.email}
                   />
                   {errors.email && (
                     <div className="mt-2 text-sm text-red-700">{errors.email.message}</div>
@@ -227,7 +265,7 @@ export default function ContactPage() {
               <div className="mt-4 w-full">
                 <Turnstile
                   sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
-                  onVerify={(token) => setCaptchaToken(token)}
+                  onVerify={(token: string) => setCaptchaToken(token)}
                   onError={() => {
                     setStatus({ type: 'error', message: 'CAPTCHA verification failed.' });
                     setTimeout(() => setStatus(null), 3000);
@@ -239,7 +277,7 @@ export default function ContactPage() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className=" w-fit border border-gray-900 px-10 py-5 text-gray-900 transition-colors duration-300 hover:border-transparent hover:bg-gradient-to-r hover:from-blue-700 hover:to-blue-700 hover:text-white lg:mt-10"
+                className="w-fit border border-gray-900 px-10 py-5 text-gray-900 transition-colors duration-300 hover:border-transparent hover:bg-gradient-to-r hover:from-blue-700 hover:to-blue-700 hover:text-white lg:mt-10"
                 disabled={isSubmitting || !captchaToken}
               >
                 {isSubmitting ? 'Sending...' : 'Send Your Message'}
@@ -248,11 +286,10 @@ export default function ContactPage() {
               {/* Status Message */}
               {status && (
                 <div
-                  className={`mt-4 p-4 text-center ${
-                    status.type === 'success'
-                      ? 'bg-green-100 text-green-800'
-                      : 'bg-red-100 text-red-800'
-                  }`}
+                  className={`mt-4 p-4 text-center ${status.type === 'success'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-red-100 text-red-800'
+                    }`}
                   role="alert"
                 >
                   <p className="text-lg">{status.message}</p>

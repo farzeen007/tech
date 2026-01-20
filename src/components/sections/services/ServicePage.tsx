@@ -149,11 +149,10 @@ const TabButton = memo<{ isActive: boolean; onClick: () => void; label: string }
   ({ isActive, onClick, label }) => (
     <button
       type="button"
-      className={`flex-shrink-0 px-4 py-3 font-medium whitespace-nowrap transition-colors duration-200 ${
-        isActive
-          ? 'border-b-2 border-blue-600 text-white'
-          : 'border-b-2 border-transparent text-gray-500 hover:text-gray-200'
-      }`}
+      className={`flex-shrink-0 px-4 py-3 font-medium whitespace-nowrap transition-colors duration-200 ${isActive
+        ? 'border-b-2 border-blue-600 text-white'
+        : 'border-b-2 border-transparent text-gray-500 hover:text-gray-200'
+        }`}
       onClick={onClick}
       aria-pressed={isActive}
     >
@@ -167,11 +166,10 @@ const TechTabButton = memo<{ isActive: boolean; onClick: () => void; label: stri
   ({ isActive, onClick, label }) => (
     <button
       type="button"
-      className={`flex-shrink-0 px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 ${
-        isActive
-          ? 'border-b-2 border-blue-600 text-gray-100'
-          : 'border-b-2 border-transparent text-gray-500 hover:text-gray-300'
-      }`}
+      className={`flex-shrink-0 px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 ${isActive
+        ? 'border-b-2 border-blue-600 text-gray-100'
+        : 'border-b-2 border-transparent text-gray-500 hover:text-gray-300'
+        }`}
       onClick={onClick}
       aria-pressed={isActive}
     >
