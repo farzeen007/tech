@@ -16,7 +16,7 @@ const SERVICE_ITEMS = [
         description: 'Agentic AI for smarter care workflows.',
       },
       {
-        icon: '/icons/home/ai-nav.png',
+        icon: '/icons/home/hospitality.png',
         href: '/services/hospitality-ai-systems',
         label: 'Hospitality AI Systems',
         description: 'Agentic AI for smarter guest experiences.',
@@ -138,43 +138,43 @@ const MegaMenu = memo(
     return (
       <div className="fixed top-[60px] left-1/2 z-50 flex w-full -translate-x-1/2 justify-center pt-4">
         <div
-          className="grid max-w-[85vw] max-h-[calc(100vh-120px)] grid-cols-1 gap-10 rounded-md border border-gray-100 bg-white p-8 shadow-md sm:grid-cols-2 overflow-y-auto lg:grid-cols-4 lg:px-20 lg:pb-20"
+          className="grid max-h-[calc(100vh-120px)] max-w-[85vw] grid-cols-1 gap-10 overflow-y-auto rounded-md border border-gray-100 bg-white p-8 shadow-md sm:grid-cols-2 lg:grid-cols-4 lg:px-20 lg:pb-20"
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
           onWheel={handleWheel}
         >
-        {SERVICE_ITEMS.map((category) => (
-          <div key={category.category} className="flex flex-col gap-6">
-            <span className="font-semibold text-gray-600 uppercase">{category.category}</span>
-            <div className="flex flex-col gap-4">
-              {category.services.map((service) => (
-                <Link
-                  key={service.href}
-                  href={service.href}
-                  className="flex items-start gap-3 rounded-xl p-2 transition-all duration-200 hover:bg-gray-50"
-                  prefetch
-                  onClick={onLinkClick}
-                >
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-600">
-                    <Image
-                      src={service.icon}
-                      alt={service.label}
-                      width={24}
-                      height={24}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-medium text-gray-900">{service.label}</span>
-                    <p className="!text-[13px] text-gray-500">{service.description}</p>
-                  </div>
-                </Link>
-              ))}
+          {SERVICE_ITEMS.map((category) => (
+            <div key={category.category} className="flex flex-col gap-6">
+              <span className="font-semibold text-gray-600 uppercase">{category.category}</span>
+              <div className="flex flex-col gap-4">
+                {category.services.map((service) => (
+                  <Link
+                    key={service.href}
+                    href={service.href}
+                    className="flex items-start gap-3 rounded-xl p-2 transition-all duration-200 hover:bg-gray-50"
+                    prefetch
+                    onClick={onLinkClick}
+                  >
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-600">
+                      <Image
+                        src={service.icon}
+                        alt={service.label}
+                        width={24}
+                        height={24}
+                        className="object-contain"
+                      />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-medium text-gray-900">{service.label}</span>
+                      <p className="!text-[13px] text-gray-500">{service.description}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
     );
   },
 );
@@ -384,24 +384,28 @@ export default function Header() {
           aria-label="Toggle mobile menu"
         >
           <span
-            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
-              } transition-transform ${mobileOpen ? 'translate-y-2 rotate-45' : ''}`}
+            className={`block h-0.5 w-full ${
+              isTransparent ? 'bg-white' : 'bg-blue-950'
+            } transition-transform ${mobileOpen ? 'translate-y-2 rotate-45' : ''}`}
           />
           <span
-            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
-              } transition-opacity ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
+            className={`block h-0.5 w-full ${
+              isTransparent ? 'bg-white' : 'bg-blue-950'
+            } transition-opacity ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
           />
           <span
-            className={`block h-0.5 w-full ${isTransparent ? 'bg-white' : 'bg-blue-950'
-              } transition-transform ${mobileOpen ? '-translate-y-2 -rotate-45' : ''}`}
+            className={`block h-0.5 w-full ${
+              isTransparent ? 'bg-white' : 'bg-blue-950'
+            } transition-transform ${mobileOpen ? '-translate-y-2 -rotate-45' : ''}`}
           />
         </button>
       </nav>
 
       {/* Mobile Menu */}
       <div
-        className={`fixed top-0 left-0 z-40 h-screen w-full transform bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] text-white transition-transform duration-500 ease-in-out md:hidden ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
+        className={`fixed top-0 left-0 z-40 h-screen w-full transform bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] text-white transition-transform duration-500 ease-in-out md:hidden ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
       >
         {/* Scrollable Menu Container */}
         <div className="flex h-full flex-col justify-start overflow-y-auto">
@@ -419,8 +423,9 @@ export default function Header() {
               >
                 <h3 className="uppercase">Services</h3>
                 <span
-                  className={`transition-transform duration-300 ${mobileServicesOpen ? 'rotate-180' : ''
-                    }`}
+                  className={`transition-transform duration-300 ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
                 >
                   <h4>▾</h4>
                 </span>
@@ -428,8 +433,9 @@ export default function Header() {
 
               {/* Dropdown content */}
               <div
-                className={`overflow-hidden transition-all duration-500 ease-in-out ${mobileServicesOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
-                  }`}
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                  mobileServicesOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                }`}
               >
                 <div className="flex flex-col gap-2 py-3 pl-4">
                   {SERVICE_ITEMS.map((category) => (

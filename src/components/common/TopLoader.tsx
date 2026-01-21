@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { useLenis } from 'lenis/react';
 
 export default function TopLoader() {
   const pathname = usePathname();
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     if (!pathname) return;
@@ -34,6 +36,12 @@ export default function TopLoader() {
       clearTimeout(done);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    if (!lenis) return;
+
+    lenis.scrollTo(0, { immediate: true });
+  }, [pathname, lenis]);
 
   if (!visible) return null;
 

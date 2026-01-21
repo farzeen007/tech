@@ -18,14 +18,14 @@ const services: Service[] = [
     description:
       ' Agentic AI systems that automate clinical workflows, support smarter decisions, enhance care efficiency, compliance, and patient outcomes.',
     icon: '/icons/home/ai-nav.png',
-    href: '/services/ai-development-services',
+    href: '/services/healthcare-ai-systems',
   },
   {
     title: 'Hospitality AI Systems',
     description:
       'Agentic AI powering intelligent guest experiences, proactive operations, seamless service automation, and scalable performance across properties.',
-    icon: '/icons/home/ai-nav.png',
-    href: '/services/ai-development-services',
+    icon: '/icons/home/hospitality.png',
+    href: '/services/hospitality-ai-systems',
   },
   // {
   //   title: 'AI Product & Services',

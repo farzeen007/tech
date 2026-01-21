@@ -6,7 +6,7 @@ export const servicedata = [
       subtitle: 'Revolutionizing Healthcare with Agentic AI Automation',
       description: `In today's rapidly evolving healthcare landscape, Agentic AI marks the next frontier in intelligent automation. Unlike traditional rule-based systems, it deploys autonomous agents that proactively analyze patient data, clinical contexts, and real-time evidence. These agents support informed decision-making, automate complex workflows, and drive better clinical outcomes.`,
       descriptionsub: `At UNILAW Technologies, our solutions empower clinicians and administrators to shift from reactive to predictive, personalized, and efficient care delivery. By significantly reducing clinician burnout, minimizing errors, and enhancing patient experiences—all while maintaining full regulatory compliance and robust data security—we help healthcare organizations achieve smarter, more sustainable results. Our approach ensures technology serves human care, not replaces it.`,
-      image: '/images/banner/bannera1.avif',
+      image: '/images/banner/bannera15.avif',
     },
     servicesoffering: {
       title: 'Healthcare AI Systems Services',
@@ -48,31 +48,38 @@ export const servicedata = [
           title: 'Autonomous Agentic Processing ',
           description:
             'AI agents independently reason, plan, and execute actions on complex healthcare data, delivering real-time, context-aware support to clinicians for faster and more accurate decision-making.',
-          icon: '/images/feature/datacenter1.avif',
+          icon: '/images/feature/aibulb.avif',
+
+
+
+
+
+
+          
         },
         {
           title: 'Predictive Personalization & Insights ',
           description:
             'Advanced models forecast patient outcomes, recommend personalized treatment plans, and offer scenario-based comparisons, empowering proactive, patient-centered care decisions with higher precision and confidence.',
-          icon: '/images/feature/datacenter2.avif',
+          icon: '/images/feature/aibot.avif',
         },
         {
           title: 'End-to-End Automation ',
           description:
             'Fully automates scheduling, patient reminders, clinical documentation, and administrative workflows, dramatically reducing manual effort, human errors, and operational delays while boosting overall efficiency.',
-          icon: '/images/feature/datacenter3.avif',
+          icon: '/images/feature/aibrain.avif',
         },
         {
           title: 'Seamless EMR/EHR Integration ',
           description:
             'Effortlessly connects with existing EMR/EHR systems through secure, standards-compliant APIs, ensuring smooth, uninterrupted data flow and minimal changes to current clinical workflows.',
-          icon: '/images/feature/datacenter4.avif',
+          icon: '/images/feature/ailaptop.avif',
         },
         {
           title: 'Compliance & Ethical AI ',
           description:
             'Built with full HIPAA/GDPR compliance, bias detection and mitigation, detailed audit trails, and robust security protocols to guarantee safe, trustworthy, and ethically responsible AI deployment.',
-          icon: '/images/feature/datacenter5.avif',
+          icon: '/images/feature/aibot2.avif',
         },
       ],
     },
@@ -207,7 +214,7 @@ export const servicedata = [
       subtitle: 'Maximize Guest Satisfaction and Operational Efficiency',
       description: `Elevate your hotel, resort, or restaurant with agentic AI–powered solutions designed to enhance guest experiences and optimize operations. Our intelligent platforms deliver real-time insights, automated workflows, and seamless integrations across guest-facing and back-office systems. From reservations and front-desk operations to billing, inventory, and staff coordination, agentic AI works proactively within daily workflows to ensure consistent performance and operational efficiency. `,
       descriptionsub: `Predictive analytics, real-time alerts, and autonomous task execution help identify issues early, minimize disruptions, and reduce operational costs. Personalized AI enhances every guest interaction through tailored recommendations, faster service responses, and improved engagement across digital and on-site touchpoints. Secure, scalable, and easy to deploy, our solutions support single properties as well as multi-location hospitality chains.By eliminating manual overhead and operational complexity, agentic AI enables hospitality teams to focus on service excellence, innovation, and delivering memorable guest experiences that drive sustainable growth. `,
-      image: '/images/banner/bannera1.avif',
+      image: '/images/banner/bannera16.avif',
     },
     servicesoffering: {
       title: 'Hospitality Technology Services',
@@ -255,31 +262,31 @@ export const servicedata = [
           title: 'Autonomous AI Orchestration ',
           description:
             'Proactive planning and real-time execution across PMS, CRM, IoT, and booking systems. Agentic AI autonomously coordinates tasks, anticipates needs, and delivers seamless operations without manual intervention.',
-          icon: '/images/feature/datacenter1.avif',
+          icon: '/images/feature/aibrain2.avif',
         },
         {
           title: 'Compliance-Driven Security',
           description:
             'Robust protection aligned with GDPR, PCI-DSS, and global hospitality standards. AI-powered monitoring, automated patching, and encrypted data flows safeguard guest information while ensuring audit-ready compliance at all times.',
-          icon: '/images/feature/datacenter2.avif',
+          icon: '/images/feature/ailock.avif',
         },
         {
           title: 'Cost-Effective Scalability',
           description:
             'Remote AI management eliminates on-site staffing overhead while scaling effortlessly for single properties or global chains. Achieve enterprise-grade performance with reduced operational costs and flexible growth without added complexity.',
-          icon: '/images/feature/datacenter3.avif',
+          icon: '/images/feature/aicosteffective.avif',
         },
         {
           title: 'Personalized Guest Journeys',
           description:
             'Real-time AI adaptation creates tailored experiences based on preferences, behavior, and history. From dynamic recommendations to proactive service adjustments, it drives higher loyalty, satisfaction, and repeat bookings effortlessly.',
-          icon: '/images/feature/datacenter4.avif',
+          icon: '/images/feature/aiicon.avif',
         },
         {
           title: 'Predictive Analytics & Alerts',
           description:
             'Advanced AI forecasts issues and generates instant alerts before they disrupt operations or guest experience. Proactive dashboards enable preventive action, minimizing downtime, optimizing resources, and maintaining uninterrupted service excellence.',
-          icon: '/images/feature/datacenter5.avif',
+          icon: '/images/feature/aistatistics.avif',
         },
       ],
     },
