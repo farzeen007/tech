@@ -6,7 +6,7 @@ export const servicedata = [
       subtitle: 'Revolutionizing Healthcare with Agentic AI Automation',
       description: `In today's rapidly evolving healthcare landscape, Agentic AI marks the next frontier in intelligent automation. Unlike traditional rule-based systems, it deploys autonomous agents that proactively analyze patient data, clinical contexts, and real-time evidence. These agents support informed decision-making, automate complex workflows, and drive better clinical outcomes.`,
       descriptionsub: `At UNILAW Technologies, our solutions empower clinicians and administrators to shift from reactive to predictive, personalized, and efficient care delivery. By significantly reducing clinician burnout, minimizing errors, and enhancing patient experiences—all while maintaining full regulatory compliance and robust data security—we help healthcare organizations achieve smarter, more sustainable results. Our approach ensures technology serves human care, not replaces it.`,
-      image: '/images/banner/bannera15.avif',
+      image: 'https://images.unsplash.com/photo-1629277152917-966a1f1705cd?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     },
     servicesoffering: {
       title: 'Healthcare AI Systems Services',
@@ -38,6 +38,39 @@ export const servicedata = [
           icon: '/icons/services/ai.png',
         },
       ],
+    },
+    videoInfo:{
+      src:"/Health final 1.mp4"
+    },
+    challenges:{
+      title:"Real challenges solved for healthcare organizations",
+      description:"UNILAW transforms outdated workflows, clinician burnout, fragmented data, and compliance friction into efficient, revenue-optimized operations — delivering faster decisions, higher throughput, reduced denials, and truly human-centered care.",
+      items:[
+        {id:1,
+          title:"Overwhelmed Clinicians & Administrative Burden",
+          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
+          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
+          solutionDescription:"We  deploys autonomous agentic AI agents that continuously reason across complete patient history, real-time vitals, labs, and the latest evidence-based guidelines. They deliver concise, prioritized insights, personalized treatment paths, and outcome predictions—enabling faster, more confident decisions that shorten hospital stays, reduce readmissions, improve quality metrics, and directly boost case-mix revenue and payer performance."
+        },
+        {id:2,
+          title:"Fragmented Data & Decision-Making Delays",
+          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
+          solutionTitle:"UNILAW Solution – Agentic AI Care Intelligence",
+          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+        },
+        {id:3,
+          title:"Inefficient Workflows & Operational Friction",
+          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
+          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
+          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+        },
+        {id:4,
+          title:"Limited AI Adoption & System Integration Barriers",
+          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
+          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
+          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+        },
+      ]
     },
     features: {
       title: 'Key Features',
@@ -214,7 +247,7 @@ export const servicedata = [
       subtitle: 'Maximize Guest Satisfaction and Operational Efficiency',
       description: `Elevate your hotel, resort, or restaurant with agentic AI–powered solutions designed to enhance guest experiences and optimize operations. Our intelligent platforms deliver real-time insights, automated workflows, and seamless integrations across guest-facing and back-office systems. From reservations and front-desk operations to billing, inventory, and staff coordination, agentic AI works proactively within daily workflows to ensure consistent performance and operational efficiency. `,
       descriptionsub: `Predictive analytics, real-time alerts, and autonomous task execution help identify issues early, minimize disruptions, and reduce operational costs. Personalized AI enhances every guest interaction through tailored recommendations, faster service responses, and improved engagement across digital and on-site touchpoints. Secure, scalable, and easy to deploy, our solutions support single properties as well as multi-location hospitality chains.By eliminating manual overhead and operational complexity, agentic AI enables hospitality teams to focus on service excellence, innovation, and delivering memorable guest experiences that drive sustainable growth. `,
-      image: '/images/banner/bannera16.avif',
+      image: 'https://images.unsplash.com/photo-1654793182455-83e2a50f3494?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     },
     servicesoffering: {
       title: 'Hospitality Technology Services',

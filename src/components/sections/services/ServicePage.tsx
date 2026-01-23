@@ -1,6 +1,6 @@
 'use client';
 
-import React, { memo, useMemo, useState, useCallback, Suspense } from 'react';
+import React, { memo, useMemo, useState, useCallback, Suspense, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { servicedata } from '@/data/ServiceData';
@@ -11,9 +11,11 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { RobotSVG } from '@/app/not-found';
 import GlareHover from '@/components/common/GlareHover';
+import ReactPlayer from 'react-player';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +29,7 @@ type Service = {
     descriptionsub?: string;
     heroimg?: string;
   };
+  videoInfo?: { src?: string };
   servicesoffering?: {
     title?: string;
     description?: string;
@@ -149,10 +152,11 @@ const TabButton = memo<{ isActive: boolean; onClick: () => void; label: string }
   ({ isActive, onClick, label }) => (
     <button
       type="button"
-      className={`flex-shrink-0 px-4 py-3 font-medium whitespace-nowrap transition-colors duration-200 ${isActive
-        ? 'border-b-2 border-blue-600 text-white'
-        : 'border-b-2 border-transparent text-gray-500 hover:text-gray-200'
-        }`}
+      className={`flex-shrink-0 px-4 py-3 font-medium whitespace-nowrap transition-colors duration-200 ${
+        isActive
+          ? 'border-b-2 border-blue-600 text-white'
+          : 'border-b-2 border-transparent text-gray-500 hover:text-gray-200'
+      }`}
       onClick={onClick}
       aria-pressed={isActive}
     >
@@ -166,10 +170,11 @@ const TechTabButton = memo<{ isActive: boolean; onClick: () => void; label: stri
   ({ isActive, onClick, label }) => (
     <button
       type="button"
-      className={`flex-shrink-0 px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 ${isActive
-        ? 'border-b-2 border-blue-600 text-gray-100'
-        : 'border-b-2 border-transparent text-gray-500 hover:text-gray-300'
-        }`}
+      className={`flex-shrink-0 px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 ${
+        isActive
+          ? 'border-b-2 border-blue-600 text-gray-100'
+          : 'border-b-2 border-transparent text-gray-500 hover:text-gray-300'
+      }`}
       onClick={onClick}
       aria-pressed={isActive}
     >
@@ -184,6 +189,61 @@ TechTabButton.displayName = 'TechTabButton';
 // ============================================================================
 const ServicePage: React.FC = () => {
   const pathname = usePathname() || '';
+  const scope = useRef<HTMLDivElement>(null); // Parent container for scope
+  const videoRef = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [currentChallenge, setCurrentChallenge] = useState(0)
+
+  useGSAP(
+    () => {
+      if (!videoRef.current) return;
+
+      // 1. Setup the ScrollTrigger Animation
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: videoRef.current,
+          start: 'top 90%', // Starts when video top is 90% down the screen
+          end: 'top 20%', // Finishes when video top is 20% down
+          scrub: 1.5, // Smooth delay for 'premium' feel
+          toggleActions: 'play reverse play reverse',
+        },
+      });
+
+      tl.fromTo(
+        videoRef.current,
+        {
+          opacity: 0,
+          scale: 0.8,
+          y: 100,
+          clipPath: 'inset(10% 10% 10% 10% round 40px)',
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          clipPath: 'inset(0% 0% 0% 0% round 20px)',
+          ease: 'power2.out',
+        },
+      );
+
+      // 2. Intersection Observer for Play/Pause logic
+      // We use a separate observer so it doesn't conflict with ScrollTrigger
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setPlaying(entry.isIntersecting);
+        },
+        { threshold: 0.6 }, // Only play when 60% visible
+      );
+
+      observer.observe(videoRef.current);
+
+      // Cleanup is handled automatically by useGSAP
+      return () => {
+        observer.disconnect();
+      };
+    },
+    { scope: scope },
+  );
 
   const slug = useMemo(() => pathname.split('/').filter(Boolean).pop() || '', [pathname]);
   const service: Service | undefined = useMemo(
@@ -225,6 +285,8 @@ const ServicePage: React.FC = () => {
   const {
     hero = {},
     servicesoffering = {},
+    videoInfo = {},
+    challenges = {},
     technologies = {},
     features = {},
     whyChooseUs = {},
@@ -242,7 +304,9 @@ const ServicePage: React.FC = () => {
     () => (servicesoffering.items?.length ?? 0) > 0,
     [servicesoffering.items],
   );
+  const hasVideoInfo = useMemo(() => Boolean(videoInfo?.src), [videoInfo?.src]);
 
+  const hasChallenges = useMemo(() => (challenges.items?.length ?? 0) > 0, [challenges.items]);
   const hasTechCategories = useMemo(
     () => (technologies.categories?.length ?? 0) > 0,
     [technologies.categories],
@@ -311,7 +375,9 @@ const ServicePage: React.FC = () => {
 
       {/* Intro */}
       <section className="flex items-center">
-        <div className="container flex flex-col items-center justify-between gap-10 bg-white py-10 lg:flex-row lg:gap-16 lg:pb-[100px]">
+        <div
+          className={`container flex flex-col items-center justify-between gap-10 bg-white ${hasVideoInfo ? 'pt-10 pb-0' : 'py-10 lg:pb-[100px]'} lg:flex-row lg:gap-16`}
+        >
           <div className="flex flex-col items-start justify-start text-left lg:w-4/5">
             {hero.subtitle && <h3 className="mb-4 text-gray-900">{hero.subtitle}</h3>}
             {hero.description && <span className="mb-4 text-gray-700">{hero.description}</span>}
@@ -324,6 +390,183 @@ const ServicePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* videoInfo */}
+      {hasVideoInfo && (
+        <section
+          ref={scope}
+          className="relative container flex w-full justify-center overflow-hidden bg-white py-10"
+        >
+          <div
+            ref={videoRef}
+            className="relative aspect-video w-full overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+            onClick={() => setPlaying(!playing)}
+          >
+            <ReactPlayer
+              src={videoInfo?.src}
+              playing={playing}
+              muted
+              loop
+              width="100%"
+              height="100%"
+              playsInline
+              style={{ position: 'absolute', top: 0, left: 0 }}
+            />
+
+            {/* Improved Overlay Logic */}
+            <div
+              className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ${!playing ? 'bg-black/40' : 'group bg-transparent hover:bg-black/20'}`}
+            >
+              <div
+                className={`transform transition-all duration-300 ${playing ? 'scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-100' : 'scale-100 opacity-100'}`}
+              >
+                <Image
+                  src={playing ? '/icons/pause.png' : '/icons/play.png'}
+                  alt="control"
+                  width={80}
+                  height={80}
+                  className="drop-shadow-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/*challenges*/}
+      {hasChallenges && (
+        <>
+          <section className="py-16 lg:pt-[100px] lg:pb-[110px]">
+            <div className="container">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+                {/* Left title */}
+                <h2 className="leading-tight font-semibold text-gray-900">
+                  {challenges?.title?.split(' ').map((word, index, arr) => {
+                    const isSecond = index === 1;
+                    const isLast = index === arr.length - 1;
+                    return (
+                      <h2
+                        key={index}
+                        className={`mr-2 inline-block ${isSecond || isLast ? 'text-gray-400' : ''}`}
+                      >
+                        {word}{' '}
+                      </h2>
+                    );
+                  })}
+                </h2>
+                {/* Right description */}
+                <div className="lg:text-md max-w-xl text-base leading-relaxed text-gray-600">
+                  {challenges?.description}
+                </div>
+              </div>
+            </div>
+          </section>
+         <section className="bg-[#f6fbfb] py-16 lg:pt-[100px] lg:pb-[110px]">
+<div className="container mx-auto flex flex-col gap-8 px-4 lg:flex-row lg:gap-12 lg:px-0">
+
+  {/* LEFT TABS */}
+<div className="w-full lg:w-1/3">
+  <div className="flex flex-col gap-3">
+    {challenges?.items?.map((item, index) => {
+      const isActive = currentChallenge === index
+
+      return (
+        <button
+          key={index}
+          onClick={() => setCurrentChallenge(index)}
+          className={`
+            w-full text-left rounded-xl border px-5 py-4
+            transition-all duration-300
+            ${
+              isActive
+                ? 'border-black bg-white shadow-md'
+                : 'border-gray-200 bg-gray-50 hover:bg-white'
+            }
+          `}
+        >
+          <div className="flex items-start gap-3">
+            <span
+              className={`
+                mt-1 h-2 w-2 rounded-full
+                ${isActive ? 'bg-[#f59e0b]' : 'bg-gray-300'}
+              `}
+            />
+            <h6 className="text-sm sm:text-[15px] font-medium text-[#0f172a]">
+              {item?.title}
+            </h6>
+          </div>
+        </button>
+      )
+    })}
+  </div>
+</div>
+
+
+  {/* RIGHT CONTENT */}
+  <div className="flex-1">
+    <div
+      className="
+        relative overflow-hidden rounded-2xl
+        bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] py-16 text-white bg-blend-overlay
+        border border-white/10
+        px-6 py-8
+        sm:px-8 sm:py-10
+        lg:px-10 lg:py-12
+        text-white
+        backdrop-blur-sm
+      "
+    >
+      {/* Badge */}
+      <span className="inline-block rounded-full border border-[#f59e0b]/60 bg-[#f59e0b]/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-[#f59e0b]">
+        Our Solution
+      </span>
+
+      {/* Title */}
+      <h3 className="mt-5 max-w-2xl text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug">
+        {challenges?.items[currentChallenge]?.solutionTitle}
+      </h3>
+
+      {/* Description */}
+      <p className="mt-4 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-gray-300">
+        {challenges?.items[currentChallenge]?.solutionDescription}
+      </p>
+
+      {/* CTA */}
+      <button
+        className="
+          mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-2
+          rounded-full bg-white px-6 py-3
+          text-sm font-medium text-black
+          transition hover:bg-gray-100
+        "
+      >
+        <span>📞</span>
+        Connect with us
+      </button>
+
+      {/* STATS */}
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm text-gray-200">
+        {[
+          '2M+ records processed with accuracy',
+          '40% reduction in clinical admin time',
+          '99.8% uptime across healthcare systems',
+        ].map((stat, idx) => (
+          <div key={idx} className="flex items-start gap-3">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f59e0b] text-black text-xs">
+              ✓
+            </span>
+            <span className="leading-snug">{stat}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+        </>
+      )}
 
       {/* Services Offering */}
       {(hasServiceTabs || hasServiceItems) && (
