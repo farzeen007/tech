@@ -192,7 +192,8 @@ const ServicePage: React.FC = () => {
   const scope = useRef<HTMLDivElement>(null); // Parent container for scope
   const videoRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [currentChallenge, setCurrentChallenge] = useState(0)
+  const [currentChallenge, setCurrentChallenge] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(
     () => {
@@ -395,7 +396,7 @@ const ServicePage: React.FC = () => {
       {hasVideoInfo && (
         <section
           ref={scope}
-          className="relative container flex w-full justify-center overflow-hidden bg-white py-10"
+          className="relative container flex w-full justify-center overflow-hidden bg-white py-16 lg:pt-[100px] lg:pb-[110px]"
         >
           <div
             ref={videoRef}
@@ -434,138 +435,140 @@ const ServicePage: React.FC = () => {
       )}
 
       {/*challenges*/}
+
       {hasChallenges && (
-        <>
-          <section className="py-16 lg:pt-[100px] lg:pb-[110px]">
-            <div className="container">
-              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-                {/* Left title */}
-                <h2 className="leading-tight font-semibold text-gray-900">
-                  {challenges?.title?.split(' ').map((word, index, arr) => {
-                    const isSecond = index === 1;
-                    const isLast = index === arr.length - 1;
+        <div className="bg-gray-50">
+          {/* HEADER */}
+          <section className="container flex flex-col gap-6 pt-16 pb-0 lg:pt-[100px]">
+            <div>
+              <div className="flex flex-wrap leading-tight font-semibold">
+                {challenges?.title?.split(' ').map((word, index) => (
+                  <h1
+                    key={index}
+                    className={`mr-2 ${
+                      index === 1 || index === 2 ? 'text-gray-400' : 'text-gray-900'
+                    }`}
+                  >
+                    {word}
+                  </h1>
+                ))}
+              </div>
+            </div>
+
+            <h6 className="leading-relaxed text-gray-700">{challenges?.description}</h6>
+          </section>
+
+          {/* TABS + CONTENT */}
+          <section className="py-16 lg:pt-[50px] lg:pb-[110px]">
+            <div className="container mx-auto">
+              {/* Tabs */}
+              <div className="relative">
+                <div className="scrollbar-hide flex gap-3 overflow-x-auto pb-8 sm:gap-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+                  {challenges?.items?.map((item, index) => {
+                    const isActive = index === activeIndex;
+
                     return (
-                      <h2
+                      <button
                         key={index}
-                        className={`mr-2 inline-block ${isSecond || isLast ? 'text-gray-400' : ''}`}
+                        onClick={() => setActiveIndex(index)}
+                        className={`group relative flex-shrink-0 rounded-xl px-5 py-3 text-sm transition-all duration-300 lg:w-full ${
+                          isActive
+                            ? 'bg-blue-600 text-white shadow-lg ring-2 ring-blue-600'
+                            : 'bg-gray-200 text-gray-600 hover:bg-gray-300 hover:shadow-md'
+                        }`}
                       >
-                        {word}{' '}
-                      </h2>
+                        <span className="relative z-10 block text-center">{item.title}</span>
+                      </button>
                     );
                   })}
-                </h2>
-                {/* Right description */}
-                <div className="lg:text-md max-w-xl text-base leading-relaxed text-gray-600">
-                  {challenges?.description}
+                </div>
+              </div>
+              <div
+                className={`relative mt-6 rounded-[28px] bg-white p-8 shadow-[0_10px_30px_rgba(0,0,0,0.08),0_30px_80px_rgba(37,99,235,0.18)] ring-2 ring-blue-600 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(0,0,0,0.12),0_40px_120px_rgba(37,99,235,0.25)] lg:p-12`}
+              >
+                {/* Ambient glow */}
+                <div className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br from-blue-500/10 via-transparent to-transparent" />
+
+                {/* Inner border for depth */}
+                <div className="pointer-events-none absolute inset-px rounded-[26px] ring-1 ring-gray-200" />
+
+                {/* CONTENT */}
+                <div className="relative z-10 flex flex-col gap-10 lg:gap-8">
+                  {/* Description */}
+                  <p className="text-lg text-gray-700 md:text-xl lg:text-lg">
+                    {challenges.items[activeIndex]?.description}
+                  </p>
+
+                  {/* SOLUTION HIGHLIGHT */}
+                  <div className="relative mt-4 rounded-3xl bg-white/90 p-6 shadow-[0_14px_45px_rgba(37,99,235,0.18)] ring-1 ring-gray-200/80 backdrop-blur transition-all duration-500 hover:-translate-y-[2px] sm:p-8 lg:p-10">
+                    {/* Soft focus glow */}
+                    <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/8 via-transparent to-transparent" />
+
+                    <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+                      {/* LEFT — Solution Narrative */}
+                      <div className="flex flex-col gap-6 lg:col-span-7">
+                        <h4 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+                          {challenges.items[activeIndex]?.solutionTitle}
+                        </h4>
+
+                        <p className="max-w-xl leading-relaxed text-gray-700">
+                          {challenges.items[activeIndex]?.solutionDescription}
+                        </p>
+
+                        <div className="mt-6 flex flex-wrap gap-4">
+                          <Button href="/contact" size="lg">
+                            Connect with us
+                          </Button>
+                          <Button
+                            href="/about"
+                            size="lg"
+                            variant="outline"
+                            className="hover:border-blue-600 hover:text-blue-700"
+                          >
+                            Learn More
+                          </Button>
+                        </div>
+                      </div>
+
+                      {/* RIGHT — Impact Stats */}
+                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-8">
+                        {[
+                          { label: 'Reduction in documentation time', value: '35–50%' },
+                          { label: 'Increase in daily patient throughput', value: '15–30%' },
+                          { label: 'Drop in claim denials & readmissions' },
+                        ].map((stat, idx) => (
+                          <div
+                            key={idx}
+                            className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/50 px-5 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.08)] backdrop-blur-[14px] backdrop-saturate-150 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_55px_rgba(37,99,235,0.18)]"
+                          >
+                            {/* Glass reflection */}
+                            <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-white/70 via-white/30 to-transparent opacity-60" />
+                            <div className="pointer-events-none absolute inset-px rounded-3xl ring-1 ring-white/50" />
+
+                            <div className="relative flex items-center gap-4">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/80 font-bold text-blue-700 shadow">
+                                ✓
+                              </div>
+
+                              <div>
+                                {stat.value && (
+                                  <p className="text-3xl font-extrabold text-gray-900">
+                                    {stat.value}
+                                  </p>
+                                )}
+                                <p className="mt-1 text-sm text-gray-700">{stat.label}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
-         <section className="bg-[#f6fbfb] py-16 lg:pt-[100px] lg:pb-[110px]">
-<div className="container mx-auto flex flex-col gap-8 px-4 lg:flex-row lg:gap-12 lg:px-0">
-
-  {/* LEFT TABS */}
-<div className="w-full lg:w-1/3">
-  <div className="flex flex-col gap-3">
-    {challenges?.items?.map((item, index) => {
-      const isActive = currentChallenge === index
-
-      return (
-        <button
-          key={index}
-          onClick={() => setCurrentChallenge(index)}
-          className={`
-            w-full text-left rounded-xl border px-5 py-4
-            transition-all duration-300
-            ${
-              isActive
-                ? 'border-black bg-white shadow-md'
-                : 'border-gray-200 bg-gray-50 hover:bg-white'
-            }
-          `}
-        >
-          <div className="flex items-start gap-3">
-            <span
-              className={`
-                mt-1 h-2 w-2 rounded-full
-                ${isActive ? 'bg-[#f59e0b]' : 'bg-gray-300'}
-              `}
-            />
-            <h6 className="text-sm sm:text-[15px] font-medium text-[#0f172a]">
-              {item?.title}
-            </h6>
-          </div>
-        </button>
-      )
-    })}
-  </div>
-</div>
-
-
-  {/* RIGHT CONTENT */}
-  <div className="flex-1">
-    <div
-      className="
-        relative overflow-hidden rounded-2xl
-        bg-[radial-gradient(circle_at_25%_25%,_#0d3a5c,_#000334),radial-gradient(circle_at_75%_75%,_#000334,_#0d3a5c)] py-16 text-white bg-blend-overlay
-        border border-white/10
-        px-6 py-8
-        sm:px-8 sm:py-10
-        lg:px-10 lg:py-12
-        text-white
-        backdrop-blur-sm
-      "
-    >
-      {/* Badge */}
-      <span className="inline-block rounded-full border border-[#f59e0b]/60 bg-[#f59e0b]/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-[#f59e0b]">
-        Our Solution
-      </span>
-
-      {/* Title */}
-      <h3 className="mt-5 max-w-2xl text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug">
-        {challenges?.items[currentChallenge]?.solutionTitle}
-      </h3>
-
-      {/* Description */}
-      <p className="mt-4 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-gray-300">
-        {challenges?.items[currentChallenge]?.solutionDescription}
-      </p>
-
-      {/* CTA */}
-      <button
-        className="
-          mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-2
-          rounded-full bg-white px-6 py-3
-          text-sm font-medium text-black
-          transition hover:bg-gray-100
-        "
-      >
-        <span>📞</span>
-        Connect with us
-      </button>
-
-      {/* STATS */}
-      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm text-gray-200">
-        {[
-          '2M+ records processed with accuracy',
-          '40% reduction in clinical admin time',
-          '99.8% uptime across healthcare systems',
-        ].map((stat, idx) => (
-          <div key={idx} className="flex items-start gap-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f59e0b] text-black text-xs">
-              ✓
-            </span>
-            <span className="leading-snug">{stat}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</div>
-
-</section>
-
-        </>
+        </div>
       )}
 
       {/* Services Offering */}

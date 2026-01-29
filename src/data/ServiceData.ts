@@ -49,26 +49,26 @@ export const servicedata = [
         {id:1,
           title:"Overwhelmed Clinicians & Administrative Burden",
           description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
-          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
-          solutionDescription:"We  deploys autonomous agentic AI agents that continuously reason across complete patient history, real-time vitals, labs, and the latest evidence-based guidelines. They deliver concise, prioritized insights, personalized treatment paths, and outcome predictions—enabling faster, more confident decisions that shorten hospital stays, reduce readmissions, improve quality metrics, and directly boost case-mix revenue and payer performance."
+          solutionTitle:"Intelligent Clinical Documentation",
+          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs.",
         },
         {id:2,
           title:"Fragmented Data & Decision-Making Delays",
-          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
-          solutionTitle:"UNILAW Solution – Agentic AI Care Intelligence",
-          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+          description:"Siloed patient records, information overload, and scattered guidelines slow down diagnosis and treatment planning—causing delays, variability in care quality, longer lengths of stay, and missed opportunities for optimized reimbursements.",
+          solutionTitle:"Agentic AI Care Intelligence",
+          solutionDescription:"We  deploys autonomous agentic AI agents that continuously reason across complete patient history, real-time vitals, labs, and the latest evidence-based guidelines. They deliver concise, prioritized insights, personalized treatment paths, and outcome predictions—enabling faster, more confident decisions that shorten hospital stays, reduce readmissions, improve quality metrics, and directly boost case-mix revenue and payer performance.",
         },
         {id:3,
           title:"Inefficient Workflows & Operational Friction",
-          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
-          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
-          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+          description:"Manual scheduling, patient reminders, care coordination, and pathway comparisons create bottlenecks, no-shows, redundant work, and compliance gaps—driving up costs, limiting throughput, and restricting scalable growth.",
+          solutionTitle:"Intelligent Clinical Documentation",
+          solutionDescription:"UNILAW’s intelligent automation layer orchestrates scheduling, automated reminders, patient engagement, and dynamic care-path comparisons with zero-touch precision. This slashes no-show rates, optimizes appointment density and resource utilization, minimizes operational waste, and frees capacity for more procedures and visits—translating into measurable increases in daily billable encounters and overall revenue.",
         },
         {id:4,
           title:"Limited AI Adoption & System Integration Barriers",
-          description:"Clinicians lose hours daily to manual documentation, data entry, and repetitive tasks—leading to burnout, reduced patient face time, higher error rates, and staffing shortages that limit capacity and revenue potential.",
-          solutionTitle:"UNILAW Solution – Intelligent Clinical Documentation",
-          solutionDescription:"UNILAW’s AI engine automatically captures conversations, structures notes, applies accurate coding, and integrates natively with your EMR/EHR. Clinicians reclaim 35–50% of their documentation time, see more patients per shift, reduce claim denials through better coding compliance, and significantly increase revenue-generating clinical hours—while lowering burnout and turnover costs."
+          description:"Legacy EMRs, poor interoperability, and fragmented tools block safe, governed deployment of advanced AI—preventing real-time insights, connected workflows, and the full revenue-cycle benefits of modern intelligence.",
+          solutionTitle:"GenAI Platform Integration",
+          solutionDescription:"We securely embeds generative AI assistants, smart dashboards, and real-time clinical insights directly into your existing systems via governed, compliant APIs. This creates unified, intelligent workflows that accelerate documentation capture, reduce administrative leakage, improve coding accuracy for higher reimbursements, and enable scalable AI adoption—driving sustained revenue growth through efficiency and quality gains.",
         },
       ]
     },
@@ -129,19 +129,19 @@ export const servicedata = [
               title: 'React.js ',
               description:
                 'React.js builds dynamic, component-based interfaces for real-time dashboards, interactive AI assistants, and responsive clinician portals, ensuring fast rendering, smooth user interactions, and excellent performance across devices. ',
-              icon: '/icons/techstack/nagios.svg',
+              icon: '/icons/techstack/React.svg',
             },
             {
               title: 'Vue.js ',
               description:
                 'Vue.js delivers lightweight, progressive frontends with reactive data binding, enabling intuitive visualizations, clinician-friendly tools, and seamless integration of real-time insights and interactive elements for healthcare workflows.',
-              icon: '/icons/techstack/zabbix.svg',
+              icon: '/icons/techstack/Vue.js.svg',
             },
             {
               title: 'Next.js ',
               description:
                 'Next.js provides server-side rendering, static generation, and fast-loading pages for SEO-optimized dashboards, AI interfaces, and clinician portals, improving performance, user experience, and scalability in healthcare applications.',
-              icon: '/icons/techstack/Prometheus.svg',
+              icon: '/icons/techstack/Next.js.svg',
             },
           ],
         },
@@ -152,49 +152,49 @@ export const servicedata = [
               title: 'Python (FastAPI, Flask, Django) ',
               description:
                 'Python frameworks like FastAPI, Flask, and Django power high-performance APIs, scalable server logic, secure endpoints, and rapid development for agentic AI workflows, automation orchestration, and healthcare data processing.',
-              icon: '/icons/techstack/vmware.png',
+              icon: '/icons/techstack/Python.svg',
             },
             {
               title: 'Node.js ',
               description:
                 'Node.js handles asynchronous, event-driven backend operations, enabling real-time features, efficient API routing, and seamless integration with Python services for responsive, high-throughput healthcare AI applications.',
-              icon: '/icons/techstack/hyperv.png',
+              icon: '/icons/techstack/Node.js.svg',
             },
             {
               title: 'TensorFlow ',
               description:
                 'TensorFlow supports deep learning models for predictive analytics, image recognition in diagnostics, and complex pattern detection in patient data, delivering robust, production-ready AI capabilities for healthcare insights.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/tensorflow.svg',
             },
             {
               title: 'PyTorch',
               description:
                 'PyTorch enables flexible, dynamic neural network development for research-grade models, real-time inference, and custom agentic behaviors in clinical prediction, generative tasks, and adaptive healthcare automation.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/pytorch.png',
             },
             {
               title: 'Hugging Face Transformers',
               description:
                 'Hugging Face Transformers provide pre-trained NLP models for clinical summarization, medical text understanding, report generation, and conversational AI, accelerating intelligent documentation and care intelligence features.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/huggingface.svg',
             },
             {
               title: 'LangChain',
               description:
                 'LangChain orchestrates multi-step AI agents, chains generative models with tools, and manages context-aware workflows for autonomous reasoning, decision support, and integrated healthcare process automation.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/langchain.svg',
             },
             {
               title: 'SpaCy ',
               description:
                 'SpaCy offers fast, production-ready NLP pipelines for entity recognition, medical term extraction, clinical note processing, and structured data extraction from unstructured healthcare records.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/spacy.svg',
             },
             {
               title: 'Scikit-learn',
               description:
                 'Scikit-learn delivers efficient machine learning algorithms for classification, regression, clustering, and predictive modeling on structured clinical data, supporting outcome forecasting and risk assessment in care intelligence.',
-              icon: '/icons/techstack/kvm.png',
+              icon: '/icons/techstack/scikit-learn.svg',
             },
           ],
         },
@@ -205,25 +205,25 @@ export const servicedata = [
               title: 'PostgreSQL ',
               description:
                 'PostgreSQL manages structured clinical and operational data with ACID compliance, advanced indexing, and robust querying, ensuring reliable storage, fast retrieval, and strong data integrity for healthcare applications.',
-              icon: '/icons/techstack/Veeam.svg',
+              icon: '/icons/techstack/PostgresSQL.svg',
             },
             {
               title: 'MySQL',
               description:
                 'MySQL provides scalable, high-performance relational storage for transactional data like schedules, patient records, and administrative logs, with excellent support for joins and reporting in healthcare systems.',
-              icon: '/icons/techstack/Acronis.svg',
+              icon: '/icons/techstack/MySQL.svg',
             },
             {
               title: 'MongoDB',
               description:
                 'MongoDB handles flexible, schema-less storage of unstructured clinical notes, documents, images, and varied patient data, enabling rapid iteration and scalability for diverse healthcare information types.',
-              icon: '/icons/techstack/Idera.svg',
+              icon: '/icons/techstack/MongoDB.svg',
             },
             {
               title: 'Redis',
               description:
                 'Redis serves as an ultra-fast in-memory cache for real-time insights, session data, patient reminders, and engagement tracking, dramatically improving response times and user experience in live workflows.',
-              icon: '/icons/techstack/Idera.svg',
+              icon: '/icons/techstack/Redis.svg',
             },
           ],
         },

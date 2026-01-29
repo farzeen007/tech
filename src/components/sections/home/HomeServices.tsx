@@ -132,15 +132,15 @@ const ServiceCard = React.memo(({ service, index }: { service: Service; index: n
       className="group card relative transform overflow-hidden transition-transform duration-300 hover:-translate-y-1"
     >
       <div className="pointer-events-none absolute inset-0" />
-      <div className="relative z-10 flex flex-col items-center p-3 md:p-6 text-center lg:py-10">
+      <div className="relative z-10 flex flex-col items-center p-3 text-center md:p-6 lg:py-10">
         <div className="perspective mb-6 h-16 w-16 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 p-1 lg:h-24 lg:w-24 lg:p-1">
-          <div className="h-full w-full origin-center transform transition-transform duration-700 group-hover:rotate-y-180 bg-white p-1 rounded-full">
+          <div className="h-full w-full origin-center transform rounded-full bg-white p-1 transition-transform duration-700 group-hover:rotate-y-180">
             <Image
               src={service.icon}
               alt={service.title}
               width={100}
               height={100}
-              className="object-contain bg-gradient-to-br from-purple-600 to-blue-600 rounded-full lg:p-4 p-2"
+              className="rounded-full bg-gradient-to-br from-purple-600 to-blue-600 object-contain p-2 lg:p-4"
               placeholder="blur"
               blurDataURL={service.icon}
               priority={index < INITIAL_DISPLAY_COUNT}
@@ -150,7 +150,7 @@ const ServiceCard = React.memo(({ service, index }: { service: Service; index: n
           </div>
         </div>
         <h5 className="medium mb-4 text-gray-900">{service.title}</h5>
-        <span className=" text-gray-700">{service.description}</span>
+        <span className="text-gray-700">{service.description}</span>
       </div>
     </Link>
   );
@@ -183,7 +183,7 @@ export default function ServicesGrid() {
           <h1 className="medium mb-6 text-gray-900">
             Innovative Technology Solutions to <br /> Drive Your Growth
           </h1>
-          <h6 className="mb-4  max-w-4xl text-gray-700">
+          <h6 className="mb-4 max-w-4xl text-gray-700">
             We provide innovative technology solutions that streamline operations, enhance
             efficiency, and drive business growth through software, IT infrastructure, and expert
             consulting.
