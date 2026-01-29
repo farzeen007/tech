@@ -231,7 +231,7 @@ export const servicedata = [
     },
 
     whyChooseUs: {
-      title: 'Why choose Unilaw as your Data Center Management company?',
+      title: 'Why Choose UNILAW Technologies?',
       description:
         'At UNILAW Technologies, we stand out as your trusted partner in healthcare AI by delivering tailored, results-driven solutions that go beyond technology to create real impact. With over a decade of expertise in AI, automation, and custom software, we combine deep domain knowledge with ethical, compliant practices to help healthcare providers reduce clinician workload, boost patient adherence, enhance diagnostic accuracy, and achieve sustainable efficiency gains. Our end-to-end approach—from strategic consultation and secure integration to ongoing optimization and support—ensures your AI investments are future-ready and aligned with evolving regulations. Choose us to harness agentic AI that truly transforms care delivery and positions your organization for long-term success.',
     },

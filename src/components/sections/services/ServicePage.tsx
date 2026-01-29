@@ -462,8 +462,8 @@ const ServicePage: React.FC = () => {
           <section className="py-16 lg:pt-[50px] lg:pb-[110px]">
             <div className="container mx-auto">
               {/* Tabs */}
-              <div className="relative">
-                <div className="scrollbar-hide flex gap-3 overflow-x-auto pb-8 sm:gap-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+              <div className="relative z-20">
+                <div className="scrollbar-hide flex gap-3 overflow-x-auto pb-1 sm:gap-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
                   {challenges?.items?.map((item, index) => {
                     const isActive = index === activeIndex;
 
@@ -471,41 +471,44 @@ const ServicePage: React.FC = () => {
                       <button
                         key={index}
                         onClick={() => setActiveIndex(index)}
-                        className={`group relative flex-shrink-0 rounded-xl px-5 py-3 text-sm transition-all duration-300 lg:w-full ${
+                        className={`relative flex-shrink-0 rounded-t-xl px-5 py-3 text-sm font-medium transition-all duration-100 lg:w-full ${
                           isActive
-                            ? 'bg-blue-600 text-white shadow-lg ring-2 ring-blue-600'
-                            : 'bg-gray-200 text-gray-600 hover:bg-gray-300 hover:shadow-md'
-                        }`}
+                            ? 'bg-white text-blue-700 ring-2 ring-blue-600'
+                            : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                        } `}
                       >
                         <span className="relative z-10 block text-center">{item.title}</span>
+
+                        {/* Connector notch */}
+                        {isActive && (
+                          <span className="top absolute right-0 bottom-0 left-0 h-full rounded-4xl bg-gradient-to-br from-blue-500/10 via-transparent to-transparent after:absolute after:right-0 after:bottom-[-2px] after:left-0 after:h-full after:rounded-t-xl after:bg-white" />
+                        )}
                       </button>
                     );
                   })}
                 </div>
               </div>
-              <div
-                className={`relative mt-6 rounded-[28px] bg-white p-8 shadow-[0_10px_30px_rgba(0,0,0,0.08),0_30px_80px_rgba(37,99,235,0.18)] ring-2 ring-blue-600 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(0,0,0,0.12),0_40px_120px_rgba(37,99,235,0.25)] lg:p-12`}
-              >
-                {/* Ambient glow */}
-                <div className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br from-blue-500/10 via-transparent to-transparent" />
 
-                {/* Inner border for depth */}
-                <div className="pointer-events-none absolute inset-px rounded-[26px] ring-1 ring-gray-200" />
+              {/* CONTENT CARD */}
+              <div className="relative z-10 -mt-[2px] rounded-br-[28px] rounded-bl-[28px] bg-white p-8 shadow-[0_10px_30px_rgba(0,0,0,0.08),0_30px_80px_rgba(37,99,235,0.18)] ring-2 ring-blue-600 transition-all duration-500 hover:shadow-[0_18px_45px_rgba(0,0,0,0.12),0_40px_120px_rgba(37,99,235,0.25)] lg:p-12">
+                {/* Ambient glow */}
+                <div className="pointer-events-none absolute inset-0 rounded-br-[28px] rounded-bl-[28px] bg-gradient-to-br from-blue-500/10 via-transparent to-transparent" />
+
+                {/* Inner border */}
+                {/* <div className="pointer-events-none absolute inset-px rounded-br-[26px] rounded-bl-[26px] ring-1 ring-gray-200" /> */}
 
                 {/* CONTENT */}
                 <div className="relative z-10 flex flex-col gap-10 lg:gap-8">
-                  {/* Description */}
                   <p className="text-lg text-gray-700 md:text-xl lg:text-lg">
                     {challenges.items[activeIndex]?.description}
                   </p>
 
-                  {/* SOLUTION HIGHLIGHT */}
-                  <div className="relative mt-4 rounded-3xl bg-white/90 p-6 shadow-[0_14px_45px_rgba(37,99,235,0.18)] ring-1 ring-gray-200/80 backdrop-blur transition-all duration-500 hover:-translate-y-[2px] sm:p-8 lg:p-10">
-                    {/* Soft focus glow */}
+                  {/* SOLUTION */}
+                  <div className="relative mt-4 rounded-3xl bg-white/90 p-6 shadow-[0_14px_45px_rgba(37,99,235,0.18)] ring-1 ring-gray-200/80 backdrop-blur sm:p-8 lg:p-10">
                     <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/8 via-transparent to-transparent" />
 
-                    <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-                      {/* LEFT — Solution Narrative */}
+                    <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+                      {/* LEFT */}
                       <div className="flex flex-col gap-6 lg:col-span-7">
                         <h4 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
                           {challenges.items[activeIndex]?.solutionTitle}
@@ -530,7 +533,7 @@ const ServicePage: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* RIGHT — Impact Stats */}
+                      {/* RIGHT */}
                       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-8">
                         {[
                           { label: 'Reduction in documentation time', value: '35–50%' },
@@ -539,17 +542,12 @@ const ServicePage: React.FC = () => {
                         ].map((stat, idx) => (
                           <div
                             key={idx}
-                            className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/50 px-5 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.08)] backdrop-blur-[14px] backdrop-saturate-150 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_55px_rgba(37,99,235,0.18)]"
+                            className="relative overflow-hidden rounded-3xl bg-white/60 px-5 py-4 shadow backdrop-blur transition hover:-translate-y-1"
                           >
-                            {/* Glass reflection */}
-                            <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-white/70 via-white/30 to-transparent opacity-60" />
-                            <div className="pointer-events-none absolute inset-px rounded-3xl ring-1 ring-white/50" />
-
                             <div className="relative flex items-center gap-4">
-                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/80 font-bold text-blue-700 shadow">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white font-bold text-blue-700 shadow">
                                 ✓
                               </div>
-
                               <div>
                                 {stat.value && (
                                   <p className="text-3xl font-extrabold text-gray-900">
